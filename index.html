@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Direction Playbook — 8 ทิศทางดีไซน์ไทย</title>
+<meta name="description" content="สมุดเลือกทิศทางดีไซน์ 8 แบบ พร้อมโทเคน คอมโพเนนต์ ถ้อยคำภาษาไทย และชุดคำสั่งสำหรับสั่ง AI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Archivo+Black&family=Cormorant+Garamond:wght@300;400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Kanit:wght@400;600;800&family=Noto+Sans+Thai:wght@300;400;500;700&family=Noto+Serif+Thai:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   0. SHELL — หน้าตาของสมุดเล่มนี้เอง (ทิศทาง Editorial Ink)
+   ============================================================ */
+:root{
+  --paper:#F4F1E8;
+  --paper-2:#ECE7D9;
+  --card:#FBF9F2;
+  --ink:#171512;
+  --ink-2:#46423A;
+  --muted:#736D60;
+  --line:#D8D1C1;
+  --line-strong:#BDB4A0;
+  --accent:#A8342A;
+  --accent-soft:#EFDCD4;
+  --ok:#2F6B4A;
+  --serif:"Fraunces","Noto Serif Thai",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans Thai","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.72;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:var(--accent);color:#FFF8F0}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:99}
+.skip:focus{left:12px;top:12px;color:var(--paper)}
+
+/* topbar */
+.topbar{
+  position:sticky;top:0;z-index:40;background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1520px;margin:0 auto;height:58px;padding:0 clamp(14px,3vw,28px);
+  display:flex;align-items:center;gap:14px;
+}
+.brandmark{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.brandmark b{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.brandmark span{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+.topbar .meta{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.menu-btn{
+  display:none;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);
+  color:var(--ink);font:500 12px/1 var(--sans);padding:8px 10px;border-radius:2px;cursor:pointer;
+  margin-left:auto;
+}
+.menu-btn:hover{background:var(--paper-2)}
+
+/* shell */
+.shell{max-width:1520px;margin:0 auto;display:grid;grid-template-columns:272px minmax(0,1fr)}
+.side{
+  position:sticky;top:58px;align-self:start;height:calc(100vh - 58px);
+  overflow:auto;padding:26px 18px 40px;border-right:1px solid var(--line);
+}
+.side-title{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px 8px}
+.side nav{display:grid;gap:1px}
+.side a{
+  display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:baseline;
+  padding:7px 8px 7px 10px;text-decoration:none;color:var(--ink-2);
+  font-size:13.5px;line-height:1.45;border-left:2px solid transparent;
+}
+.side a .n{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.side a:hover{background:var(--paper-2);color:var(--ink)}
+.side a.active{background:var(--paper-2);color:var(--ink);border-left-color:var(--accent)}
+.side a.active .n{color:var(--accent)}
+.side-foot{margin-top:26px;padding:14px 10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.6}
+.side-foot b{display:block;color:var(--ink-2);font-weight:600;margin-bottom:4px}
+
+/* main */
+.main{min-width:0;padding:0 clamp(18px,4.4vw,60px) 96px}
+.wrap{max-width:var(--maxw);margin:0 auto}
+section{padding-top:84px;margin-top:84px;border-top:1px solid var(--line);scroll-margin-top:74px}
+#intro{padding-top:52px;margin-top:0;border-top:0}
+.sec-head{margin-bottom:30px;max-width:70ch}
+.kicker{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 10px;display:flex;align-items:center;gap:10px;
+}
+.kicker::after{content:"";height:1px;flex:1;background:var(--line);max-width:120px}
+h1,h2,h3,h4{text-wrap:balance}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5.2vw,58px);line-height:1.13;letter-spacing:-.02em;margin:0 0 20px;max-width:24ch}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,38px);line-height:1.22;letter-spacing:-.012em;margin:0 0 12px}
+h3{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.35;margin:0 0 6px}
+h4{font-family:var(--sans);font-weight:600;font-size:13.5px;line-height:1.45;margin:0 0 6px;letter-spacing:0}
+p{margin:0 0 14px}
+.lede{font-size:18px;line-height:1.7;color:var(--ink-2);max-width:62ch}
+.small{font-size:13.5px;color:var(--muted);line-height:1.65}
+.mark{color:var(--accent)}
+.hr{height:1px;background:var(--line);border:0;margin:28px 0}
+
+/* hero */
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.03em}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta span::before{content:"";width:5px;height:5px;background:var(--accent);display:inline-block}
+.hero-note{
+  margin-top:34px;border:1px solid var(--line);border-left:3px solid var(--accent);
+  background:var(--card);padding:16px 18px;font-size:13.5px;color:var(--ink-2);max-width:66ch;
+}
+.hero-note b{font-weight:600;color:var(--ink)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-top:38px}
+.step{background:var(--paper);padding:20px 18px 22px}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em;display:block;margin-bottom:10px}
+.step b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:6px;font-weight:600}
+.step p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.65}
+
+/* rules */
+.rules{list-style:none;margin:0;padding:0;counter-reset:r}
+.rule{display:grid;grid-template-columns:54px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.rule:last-child{border-bottom:1px solid var(--line)}
+.rule-n{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:4px}
+.rule h3{font-family:var(--sans);font-size:16px;font-weight:600;margin:0 0 4px;letter-spacing:0}
+.rule .bad{margin:0 0 4px;color:var(--ink-2);font-size:14px}
+.rule .bad::before{content:"อาการ · ";font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.rule .fix{margin:0;font-size:14px;color:var(--ink);border-left:2px solid var(--accent-soft);padding-left:12px}
+.rule .fix::before{content:"แก้ · ";font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+
+.principles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px}
+.pr{border-top:2px solid var(--ink);padding-top:12px}
+.pr b{display:block;font-size:14px;margin-bottom:4px}
+.pr span{font-size:12px;color:var(--muted);line-height:1.55;display:block}
+
+/* utility blocks */
+.box{border:1px solid var(--line);background:var(--card);padding:20px}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;font-size:13.5px;color:var(--ink);margin:18px 0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:40px}
+.foot-in{max-width:var(--maxw);margin:0 auto;padding:26px clamp(18px,4.4vw,60px) 40px;display:flex;flex-wrap:wrap;gap:12px 30px;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.foot b{font-family:var(--serif);font-size:15px;color:var(--ink);font-weight:600}
+
+/* ============================================================
+   1. DIRECTION TOKENS — 8 ชุด
+   ใช้ร่วมกันทั้ง sample canvas และ component gallery
+   ============================================================ */
+[data-dir="editorial"],[data-theme="editorial"]{
+  --t-bg:#F7F4EC; --t-surface:#FFFCF5; --t-ink:#14110F; --t-ink2:#3B3730;
+  --t-muted:#6E665C; --t-line:#DDD5C5; --t-accent:#A8342A; --t-accent2:#1F4E46;
+  --t-on:#FFF8F0; --t-danger:#A8342A; --t-ok:#1F6B4A; --t-warn:#8A5A12; --t-info:#1F4E46;
+  --t-radius:2px; --t-radius-sm:1px; --t-bw:1px; --t-shadow:none;
+  --t-display:"Fraunces","Noto Serif Thai",Georgia,serif;
+  --t-body:"IBM Plex Sans Thai","IBM Plex Sans",system-ui,sans-serif;
+  --t-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:600; --t-track:-.012em;
+}
+[data-dir="swiss"],[data-theme="swiss"]{
+  --t-bg:#FFFFFF; --t-surface:#F6F6F6; --t-ink:#0A0A0A; --t-ink2:#2E2E2E;
+  --t-muted:#6B6B6B; --t-line:#E2E2E2; --t-accent:#D91E14; --t-accent2:#111111;
+  --t-on:#FFFFFF; --t-danger:#D91E14; --t-ok:#0B7A3E; --t-warn:#8A5A00; --t-info:#111111;
+  --t-radius:0px; --t-radius-sm:0px; --t-bw:1px; --t-shadow:none;
+  --t-display:"Archivo","IBM Plex Sans Thai",Helvetica,Arial,sans-serif;
+  --t-body:"IBM Plex Sans Thai","Archivo",Helvetica,Arial,sans-serif;
+  --t-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:700; --t-track:-.03em;
+}
+[data-dir="brutalist"],[data-theme="brutalist"]{
+  --t-bg:#F2EFE4; --t-surface:#FFFFFF; --t-ink:#111111; --t-ink2:#222222;
+  --t-muted:#5A5A5A; --t-line:#111111; --t-accent:#E3FF3F; --t-accent2:#2447FF;
+  --t-on:#111111; --t-danger:#C41E33; --t-ok:#0B7A3E; --t-warn:#8A5A00; --t-info:#2447FF;
+  --t-radius:0px; --t-radius-sm:0px; --t-bw:2px; --t-shadow:5px 5px 0 #111111;
+  --t-display:"Archivo Black","Kanit","IBM Plex Sans Thai",sans-serif;
+  --t-body:"IBM Plex Sans Thai","Archivo",sans-serif;
+  --t-mono:"Space Mono","IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:800; --t-track:0em;
+}
+[data-dir="terminal"],[data-theme="terminal"]{
+  --t-bg:#0B0D0E; --t-surface:#121618; --t-ink:#E6EDF3; --t-ink2:#C3CCD4;
+  --t-muted:#8B969F; --t-line:#242C31; --t-accent:#3DDC84; --t-accent2:#F0B429;
+  --t-on:#06130B; --t-danger:#FF6B6B; --t-ok:#3DDC84; --t-warn:#F0B429; --t-info:#58A6FF;
+  --t-radius:4px; --t-radius-sm:2px; --t-bw:1px; --t-shadow:none;
+  --t-display:"IBM Plex Sans Thai","JetBrains Mono",sans-serif;
+  --t-body:"IBM Plex Sans Thai","JetBrains Mono",sans-serif;
+  --t-mono:"JetBrains Mono",ui-monospace,monospace;
+  --t-dw:600; --t-track:0em;
+}
+[data-dir="nordic"],[data-theme="nordic"]{
+  --t-bg:#FAF7F1; --t-surface:#FFFFFF; --t-ink:#2A2823; --t-ink2:#4C4841;
+  --t-muted:#767065; --t-line:#E6DFD2; --t-accent:#5C6B4E; --t-accent2:#9E5639;
+  --t-on:#FBFCF7; --t-danger:#A6402F; --t-ok:#4C6B4A; --t-warn:#8A5A12; --t-info:#3F5C6B;
+  --t-radius:14px; --t-radius-sm:8px; --t-bw:1px;
+  --t-shadow:0 1px 2px rgba(42,40,35,.06),0 10px 24px -14px rgba(42,40,35,.22);
+  --t-display:"Fraunces","Noto Serif Thai",Georgia,serif;
+  --t-body:"Inter","IBM Plex Sans Thai",system-ui,sans-serif;
+  --t-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:500; --t-track:-.015em;
+}
+[data-dir="luxury"],[data-theme="luxury"]{
+  --t-bg:#16110E; --t-surface:#1E1815; --t-ink:#F0E8DC; --t-ink2:#D6CABA;
+  --t-muted:#A2947F; --t-line:#3A302A; --t-accent:#C9A54F; --t-accent2:#B08A5A;
+  --t-on:#17120F; --t-danger:#D98B7A; --t-ok:#9FBF9A; --t-warn:#D6B36A; --t-info:#A8BFC9;
+  --t-radius:0px; --t-radius-sm:0px; --t-bw:1px; --t-shadow:none;
+  --t-display:"Cormorant Garamond","Noto Serif Thai",Georgia,serif;
+  --t-body:"IBM Plex Sans Thai","Cormorant Garamond",sans-serif;
+  --t-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:400; --t-track:.02em;
+}
+[data-dir="ma"],[data-theme="ma"]{
+  --t-bg:#FBFAF6; --t-surface:#FBFAF6; --t-ink:#1B1A17; --t-ink2:#47443D;
+  --t-muted:#6F6A5F; --t-line:#DDD8CC; --t-accent:#B03A2E; --t-accent2:#2E4A3F;
+  --t-on:#FFFFFF; --t-danger:#B03A2E; --t-ok:#2E6B4F; --t-warn:#8A5A12; --t-info:#2E4A3F;
+  --t-radius:1px; --t-radius-sm:1px; --t-bw:1px; --t-shadow:none;
+  --t-display:"Instrument Serif","Noto Serif Thai",Georgia,serif;
+  --t-body:"Noto Sans Thai","IBM Plex Sans Thai",system-ui,sans-serif;
+  --t-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:400; --t-track:0em;
+}
+[data-dir="ops"],[data-theme="ops"]{
+  --t-bg:#F4F6F8; --t-surface:#FFFFFF; --t-ink:#101828; --t-ink2:#344054;
+  --t-muted:#667085; --t-line:#D0D5DD; --t-accent:#0E5A6B; --t-accent2:#B54708;
+  --t-on:#FFFFFF; --t-danger:#B42318; --t-ok:#067647; --t-warn:#B54708; --t-info:#175CD3;
+  --t-radius:6px; --t-radius-sm:4px; --t-bw:1px;
+  --t-shadow:0 1px 2px rgba(16,24,40,.06);
+  --t-display:"IBM Plex Sans Thai","IBM Plex Sans",sans-serif;
+  --t-body:"IBM Plex Sans Thai","IBM Plex Sans",sans-serif;
+  --t-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:600; --t-track:-.01em;
+}
+
+/* ============================================================
+   2. ARTICLE — โครงของแต่ละทิศทาง
+   ============================================================ */
+.dir{padding:38px 0 46px;border-top:1px solid var(--line)}
+.dir:first-of-type{border-top:0;padding-top:6px}
+.dir-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:12px}
+.dir-num{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:7px;letter-spacing:.06em}
+.dir-name{font-family:var(--serif);font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 3px;font-weight:600}
+.dir-name span{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:6px}
+.dir-mood{font-size:12.5px;color:var(--muted);margin:0;font-family:var(--mono);letter-spacing:.02em}
+.dir-tags{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:230px;padding-top:6px}
+.tag{font-size:11px;border:1px solid var(--line);padding:2px 8px;color:var(--ink-2);white-space:nowrap;background:var(--card);line-height:1.6}
+.dir-desc{font-size:14.5px;color:var(--ink-2);max-width:74ch;margin:0 0 18px}
+.dir-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 16px}
+.dir-meta>div{background:var(--card);padding:11px 13px}
+.dir-meta h4{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 3px;font-weight:500}
+.dir-meta p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+
+.pal{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.sw{width:102px;flex:none;background:var(--card);border:1px solid var(--line);padding:4px}
+.sw i{display:block;height:40px;border:1px solid rgba(0,0,0,.08);margin-bottom:3px}
+.sw b{display:block;font:500 9.5px/1.3 var(--mono);color:var(--ink);letter-spacing:.01em}
+.sw span{display:block;font-size:9.5px;color:var(--muted);line-height:1.35}
+
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin:0 0 16px;border-top:1px solid var(--line)}
+.spec>div{display:grid;grid-template-columns:80px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.spec dt{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.spec dd{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+@media (max-width:600px){.spec{grid-template-columns:1fr;gap:0}}
+
+.sample-cap{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 7px;display:flex;align-items:center;gap:8px}
+.sample-cap::before{content:"";width:6px;height:6px;background:var(--accent);display:inline-block}
+
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:16px 0}
+.dos>div{background:var(--card);padding:12px 16px}
+.dos h4{font-size:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:0 0 5px;font-weight:500}
+.dos .good{color:var(--ok)}
+.dos .bad{color:var(--accent)}
+.dos ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-2);line-height:1.65}
+
+details.tok{border:1px solid var(--line);background:var(--card);margin-top:14px}
+details.tok summary{cursor:pointer;padding:9px 13px;font:500 12px/1.4 var(--sans);color:var(--ink-2);list-style:none}
+details.tok summary::-webkit-details-marker{display:none}
+details.tok summary::before{content:"+ ";font-family:var(--mono);color:var(--accent)}
+details.tok[open] summary::before{content:"- "}
+details.tok summary:hover{background:var(--paper-2)}
+.tok-body{position:relative;border-top:1px solid var(--line)}
+.tok-body pre{margin:0;padding:14px 14px 16px;overflow:auto;font:400 11px/1.65 var(--mono);color:var(--ink-2);background:#FDFBF6;max-height:340px}
+.tok-body .copy-btn{position:absolute;top:8px;right:8px;z-index:1}
+.copy-btn{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font:500 10.5px/1 var(--sans);padding:6px 8px;border-radius:2px;cursor:pointer;transition:background .15s,color .15s}
+.copy-btn:hover{background:var(--paper-2);color:var(--ink)}
+.copy-btn.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+/* ============================================================
+   3. SAMPLE CANVAS — หน้าจอเดียว 8 บุคลิก
+   ============================================================ */
+.sample{background:var(--t-bg);color:var(--t-ink);font-family:var(--t-body);font-size:13.5px;line-height:1.62;border:1px solid var(--line);overflow:hidden}
+.sample-in{padding:clamp(16px,2.6vw,28px)}
+.s-nav{display:flex;align-items:center;gap:16px;padding-bottom:13px;border-bottom:var(--t-bw) solid var(--t-line);margin-bottom:20px}
+.s-brand{font-family:var(--t-display);font-weight:var(--t-dw);font-size:17px;letter-spacing:var(--t-track)}
+.s-nav nav{display:flex;gap:15px;margin-left:auto;font-size:11.5px;color:var(--t-muted)}
+.s-nav .s-btn{margin-left:2px}
+.s-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:24px;align-items:end;margin-bottom:20px}
+.s-eyebrow{font-family:var(--t-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t-muted);margin:0 0 7px}
+.s-title{font-family:var(--t-display);font-weight:var(--t-dw);font-size:clamp(23px,3.1vw,33px);line-height:1.24;letter-spacing:var(--t-track);margin:0 0 9px}
+.s-lede{color:var(--t-ink2);font-size:12.5px;max-width:48ch;margin:0 0 14px}
+.s-actions{display:flex;gap:8px;flex-wrap:wrap}
+.s-aside{border-top:var(--t-bw) solid var(--t-line);padding-top:11px;font-size:11.5px;color:var(--t-ink2);font-style:normal}
+.s-aside p{margin:0 0 5px}
+.s-aside .s-hint{font-family:var(--t-mono);font-size:9.5px;letter-spacing:.03em}
+.s-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--t-line);border:var(--t-bw) solid var(--t-line);margin:20px 0}
+.s-stat{background:var(--t-surface);padding:11px 13px}
+.s-stat b{display:block;font-family:var(--t-display);font-size:21px;line-height:1.15;font-weight:var(--t-dw);letter-spacing:var(--t-track)}
+.s-stat span{font-size:10.5px;color:var(--t-muted)}
+.s-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+.s-field{display:grid;gap:4px;margin-bottom:9px}
+.s-field label{font-size:11px;font-weight:600}
+.s-input{border:var(--t-bw) solid var(--t-line);border-radius:var(--t-radius);background:var(--t-bg);color:var(--t-ink);padding:7px 9px;font:inherit;font-size:12px;width:100%}
+.s-input:focus{outline:2px solid var(--t-accent);outline-offset:1px}
+.s-hint{font-size:10px;color:var(--t-muted);line-height:1.45}
+.s-table{width:100%;border-collapse:collapse;font-size:11px}
+.s-table th{text-align:left;color:var(--t-muted);font-weight:500;padding:5px 7px;border-bottom:var(--t-bw) solid var(--t-line);font-size:10px;letter-spacing:.02em}
+.s-table td{padding:7px;border-bottom:var(--t-bw) solid var(--t-line)}
+.s-table tr:last-child td{border-bottom:0}
+.s-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1px solid var(--t-line);border-radius:999px;font-size:9.5px;background:var(--t-surface);white-space:nowrap}
+.s-chip::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;display:inline-block}
+.s-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;font:600 11.5px/1 var(--t-body);border-radius:var(--t-radius);border:var(--t-bw) solid var(--t-line);background:var(--t-surface);color:var(--t-ink);cursor:pointer;white-space:nowrap}
+.s-btn--p{background:var(--t-accent);border-color:var(--t-accent);color:var(--t-on)}
+
+/* ความต่างเชิงโครงสร้างรายทิศทาง */
+[data-dir="editorial"] .sample{border-top:3px solid var(--t-ink)}
+[data-dir="editorial"] .s-title{font-size:clamp(25px,3.4vw,35px)}
+[data-dir="editorial"] .s-stats{background:transparent;border:0;border-top:1px solid var(--t-line);border-bottom:1px solid var(--t-line)}
+[data-dir="editorial"] .s-stat{background:transparent;border-left:1px solid var(--t-line)}
+[data-dir="editorial"] .s-stat:first-child{border-left:0;padding-left:0}
+[data-dir="editorial"] .s-chip{border:0;padding:0;background:transparent;border-radius:0}
+[data-dir="editorial"] .s-chip::before{display:none}
+
+[data-dir="swiss"] .s-hero{grid-template-columns:1fr;gap:0;border-bottom:2px solid var(--t-ink);padding-bottom:14px}
+[data-dir="swiss"] .s-title{font-size:clamp(27px,4vw,40px);max-width:19ch}
+[data-dir="swiss"] .s-aside{display:none}
+[data-dir="swiss"] .s-eyebrow{color:var(--t-accent)}
+[data-dir="swiss"] .s-stats{background:transparent;border:0;border-top:2px solid var(--t-ink);border-bottom:1px solid var(--t-line);margin:16px 0}
+[data-dir="swiss"] .s-stat{background:transparent;border-left:1px solid var(--t-line)}
+[data-dir="swiss"] .s-stat:first-child{border-left:0;padding-left:0}
+[data-dir="swiss"] .s-stat b{font-size:25px}
+[data-dir="swiss"] .s-nav nav{gap:18px}
+[data-dir="swiss"] .s-chip{border-radius:0;background:transparent;border-color:var(--t-ink)}
+
+[data-dir="brutalist"] .sample{border:2px solid var(--t-ink)}
+[data-dir="brutalist"] .s-nav{border-bottom:2px solid var(--t-ink)}
+[data-dir="brutalist"] .s-btn{box-shadow:3px 3px 0 var(--t-ink);border-width:2px}
+[data-dir="brutalist"] .s-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--t-ink)}
+[data-dir="brutalist"] .s-stats{border:2px solid var(--t-ink);background:var(--t-ink);gap:2px}
+[data-dir="brutalist"] .s-stat{background:var(--t-surface)}
+[data-dir="brutalist"] .s-stat b{font-size:24px}
+[data-dir="brutalist"] .s-eyebrow{background:var(--t-accent);color:var(--t-on);display:inline-block;padding:1px 5px;border:2px solid var(--t-ink)}
+[data-dir="brutalist"] .s-chip{border-radius:0;border-color:var(--t-ink);background:var(--t-bg)}
+[data-dir="brutalist"] .s-input{border-width:2px}
+
+[data-dir="terminal"] .sample::before{content:"o o o   คิวดี — production";display:block;padding:7px 13px;border-bottom:1px solid var(--t-line);font-family:var(--t-mono);font-size:9.5px;color:var(--t-muted);background:var(--t-surface)}
+[data-dir="terminal"] .s-title{font-size:clamp(21px,2.6vw,27px)}
+[data-dir="terminal"] .s-eyebrow::before{content:"$ ";color:var(--t-accent)}
+[data-dir="terminal"] .s-btn--p{background:transparent;color:var(--t-accent);border-color:var(--t-accent)}
+[data-dir="terminal"] .s-chip{background:transparent}
+[data-dir="terminal"] .s-brand::before{content:"~/";color:var(--t-muted);font-weight:400}
+
+[data-dir="nordic"] .sample{border-radius:14px}
+[data-dir="nordic"] .s-stats{gap:10px;background:transparent;border:0}
+[data-dir="nordic"] .s-stat{background:var(--t-surface);border:1px solid var(--t-line);border-radius:10px;box-shadow:var(--t-shadow)}
+[data-dir="nordic"] .s-btn{border-radius:10px}
+[data-dir="nordic"] .s-aside{background:var(--t-surface);border:1px solid var(--t-line);border-radius:10px;padding:12px;border-top-width:1px}
+
+[data-dir="luxury"] .s-nav{padding-bottom:16px}
+[data-dir="luxury"] .s-title{font-size:clamp(25px,3.4vw,37px);font-weight:400;line-height:1.3}
+[data-dir="luxury"] .s-eyebrow{letter-spacing:.22em}
+[data-dir="luxury"] .s-stats{border:0;border-top:1px solid var(--t-line);border-bottom:1px solid var(--t-line);background:transparent}
+[data-dir="luxury"] .s-stat{background:transparent;text-align:center}
+[data-dir="luxury"] .s-stat:first-child{text-align:left}
+[data-dir="luxury"] .s-btn{border-radius:0;padding:8px 16px;font-weight:400;letter-spacing:.05em}
+[data-dir="luxury"] .s-chip{background:transparent;border-color:var(--t-line)}
+
+[data-dir="ma"] .sample-in{padding:clamp(22px,3.6vw,40px)}
+[data-dir="ma"] .s-nav{border-bottom:0;padding-bottom:0;margin-bottom:36px}
+[data-dir="ma"] .s-hero{gap:36px;margin-bottom:30px}
+[data-dir="ma"] .s-title{font-size:clamp(27px,3.8vw,40px);font-weight:400;line-height:1.28}
+[data-dir="ma"] .s-stats{background:transparent;border:0;border-top:1px solid var(--t-line);gap:0;margin:28px 0}
+[data-dir="ma"] .s-stat{background:transparent;padding-left:0}
+[data-dir="ma"] .s-lower{gap:40px}
+[data-dir="ma"] .s-btn{background:transparent;border:0;border-bottom:1px solid var(--t-line);border-radius:0;padding:3px 0;color:var(--t-muted)}
+[data-dir="ma"] .s-btn--p{background:transparent;color:var(--t-accent);border-bottom-color:var(--t-accent)}
+[data-dir="ma"] .s-chip{border:0;padding:0;background:transparent}
+[data-dir="ma"] .s-input{border:0;border-bottom:1px solid var(--t-line);border-radius:0;background:transparent;padding-left:0}
+
+[data-dir="ops"] .sample{font-size:12.5px}
+[data-dir="ops"] .sample-in{padding:0 clamp(14px,2.2vw,22px) clamp(14px,2.2vw,22px)}
+[data-dir="ops"] .s-nav{background:var(--t-surface);margin:0 calc(-1 * clamp(14px,2.2vw,22px)) 16px;padding:9px clamp(14px,2.2vw,22px);border-bottom:1px solid var(--t-line)}
+[data-dir="ops"] .s-hero{grid-template-columns:1fr;gap:0}
+[data-dir="ops"] .s-title{font-size:clamp(19px,2.3vw,25px);font-weight:600}
+[data-dir="ops"] .s-aside{display:none}
+[data-dir="ops"] .s-stats{gap:8px;background:transparent;border:0;margin:12px 0}
+[data-dir="ops"] .s-stat{background:var(--t-surface);border:1px solid var(--t-line);border-radius:var(--t-radius);padding:9px 11px}
+[data-dir="ops"] .s-stat b{font-family:var(--t-mono);font-size:19px}
+[data-dir="ops"] .s-btn{font-size:11.5px;padding:6px 11px}
+
+@media (max-width:600px){
+  .dir-head{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+  .dir-num{padding-top:5px}
+  .dir-tags{grid-column:2;margin-left:0;justify-content:flex-start;max-width:none;padding-top:2px}
+  .dir-meta{grid-template-columns:1fr}
+  .dir-name span{display:block;margin-left:0}
+}
+@media (max-width:760px){
+  .s-hero{grid-template-columns:1fr;gap:14px}
+  .s-lower{grid-template-columns:1fr}
+  .s-aside{display:none}
+  .s-nav nav{display:none}
+  .s-stats{grid-template-columns:1fr 1fr}
+  .s-title{font-size:clamp(22px,6vw,30px)}
+}
+
+/* ============================================================
+   4. ตารางเอกสาร + แถบเลือกธีม
+   ============================================================ */
+.doc-table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 28px}
+.doc-table th{text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:7px 10px;border-bottom:1px solid var(--line-strong)}
+.doc-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.doc-table td:first-child{color:var(--ink);font-weight:500;white-space:nowrap}
+.doc-table tr:hover td{background:var(--card)}
+@media (max-width:430px){
+  .doc-table{font-size:12px}
+  .doc-table th,.doc-table td{padding:7px 6px}
+  .doc-table td:first-child{white-space:normal}
+}
+
+.theme-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-bottom:0;background:var(--card);padding:10px 12px}
+.theme-bar .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.theme-chips{display:flex;flex-wrap:wrap;gap:5px}
+.theme-chip{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font:500 11px/1 var(--sans);padding:6px 8px;border-radius:2px;cursor:pointer}
+.theme-chip:hover{border-color:var(--line-strong)}
+.theme-chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ============================================================
+   5. COMPONENT GALLERY
+   ============================================================ */
+.gallery{background:var(--t-bg);color:var(--t-ink);font-family:var(--t-body);padding:clamp(16px,2.6vw,28px);border:1px solid var(--line)}
+.gallery .g-bar{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:var(--t-bw) solid var(--t-line);padding-bottom:11px;margin-bottom:18px;flex-wrap:wrap}
+.gallery .g-title{font-family:var(--t-display);font-weight:var(--t-dw);font-size:16px;letter-spacing:var(--t-track)}
+.gallery .g-meta{font-family:var(--t-mono);font-size:9.5px;color:var(--t-muted);letter-spacing:.04em}
+.g-sec{padding:17px 0;border-top:1px solid var(--t-line)}
+.g-sec:first-of-type{border-top:0;padding-top:0}
+.g-label{font-family:var(--t-mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--t-muted);margin:0 0 10px}
+[data-theme="terminal"] .g-label{color:var(--t-accent)}
+
+.gallery .c-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gallery .c-row--top{align-items:flex-start}
+.gallery .c-stack{display:grid;gap:9px;max-width:460px}
+.gallery .c-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:660px}
+.gallery .c-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:560px}
+
+/* buttons */
+.gallery .c-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:var(--t-bw) solid var(--t-line);border-radius:var(--t-radius);background:var(--t-surface);color:var(--t-ink);font:600 13px/1 var(--t-body);padding:10px 15px;cursor:pointer;box-shadow:var(--t-shadow);transition:background .15s,color .15s,border-color .15s,transform .15s,box-shadow .15s}
+.gallery .c-btn:hover{border-color:var(--t-ink2)}
+.gallery .c-btn--p{background:var(--t-accent);border-color:var(--t-accent);color:var(--t-on)}
+.gallery .c-btn--p:hover{filter:brightness(.95)}
+.gallery .c-btn--ghost{background:transparent;border-color:transparent;color:var(--t-accent);box-shadow:none}
+.gallery .c-btn--ghost:hover{background:var(--t-surface);border-color:var(--t-line)}
+.gallery .c-btn--danger{background:transparent;border-color:var(--t-danger);color:var(--t-danger)}
+.gallery .c-btn:disabled{opacity:.45;cursor:not-allowed}
+.gallery .c-btn--sm{font-size:11.5px;padding:7px 11px}
+.gallery .c-btn--lg{font-size:14px;padding:13px 20px}
+.gallery .is-loading{color:transparent;position:relative}
+.gallery .is-loading::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;margin:auto;width:13px;height:13px;border:2px solid var(--t-on);border-right-color:transparent;border-radius:50%;animation:c-spin .7s linear infinite}
+@keyframes c-spin{to{transform:rotate(360deg)}}
+
+/* fields */
+.gallery .c-field{display:grid;gap:5px}
+.gallery .c-field>label{font-size:12px;font-weight:600}
+.gallery .c-input{width:100%;border:var(--t-bw) solid var(--t-line);border-radius:var(--t-radius-sm);background:var(--t-surface);color:var(--t-ink);font:400 13px/1.5 var(--t-body);padding:9px 11px}
+.gallery textarea.c-input{resize:vertical;min-height:58px}
+.gallery .c-input:focus{outline:2px solid var(--t-accent);outline-offset:1px;border-color:var(--t-accent)}
+.gallery .c-input:disabled{background:var(--t-bg);color:var(--t-muted);cursor:not-allowed}
+.gallery .c-input[aria-invalid="true"]{border-color:var(--t-danger)}
+.gallery .c-hint{font-size:11px;color:var(--t-muted);line-height:1.45}
+.gallery .c-err{font-size:11px;color:var(--t-danger);line-height:1.45}
+
+/* choices */
+.gallery .c-check{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer}
+.gallery .c-check input{accent-color:var(--t-accent);width:15px;height:15px;flex:none}
+.gallery .c-switch{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;cursor:pointer}
+.gallery .c-switch input{appearance:none;-webkit-appearance:none;width:38px;height:21px;border-radius:999px;background:var(--t-line);position:relative;cursor:pointer;transition:background .15s;margin:0;flex:none}
+.gallery .c-switch input::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:var(--t-surface);transition:transform .15s}
+.gallery .c-switch input:checked{background:var(--t-accent)}
+.gallery .c-switch input:checked::after{transform:translateX(17px)}
+
+/* tabs, crumbs, pager */
+.gallery .c-tabs{display:flex;gap:2px;border-bottom:1px solid var(--t-line);margin-bottom:12px;flex-wrap:wrap}
+.gallery .c-tab{padding:8px 12px;font-size:12.5px;color:var(--t-muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.gallery .c-tab.on{color:var(--t-ink);border-bottom-color:var(--t-accent);font-weight:600}
+.gallery .c-crumb{font-size:11.5px;color:var(--t-muted);margin:0 0 12px}
+.gallery .c-crumb b{color:var(--t-ink);font-weight:600}
+.gallery .c-pager{display:flex;gap:4px;align-items:center}
+.gallery .c-pager span{min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--t-line);border-radius:var(--t-radius-sm);font-size:11.5px;font-family:var(--t-mono);color:var(--t-ink2)}
+.gallery .c-pager span.on{background:var(--t-accent);color:var(--t-on);border-color:var(--t-accent)}
+
+/* badges */
+.gallery .c-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;padding:3px 8px;border:1px solid var(--t-line);border-radius:999px;background:var(--t-surface);white-space:nowrap;line-height:1.6}
+.gallery .c-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.gallery .c-badge--ok{color:var(--t-ok)}
+.gallery .c-badge--warn{color:var(--t-warn)}
+.gallery .c-badge--danger{color:var(--t-danger)}
+.gallery .c-badge--info{color:var(--t-info)}
+.gallery .c-badge--neutral{color:var(--t-muted)}
+
+/* table */
+.gallery .c-table-wrap{overflow-x:auto}
+.gallery .c-table{width:100%;border-collapse:collapse;font-size:12px;min-width:420px}
+.gallery .c-table th{text-align:left;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--t-muted);font-weight:600;padding:7px 9px;border-bottom:1px solid var(--t-line);white-space:nowrap}
+.gallery .c-table td{padding:9px;border-bottom:1px solid var(--t-line);color:var(--t-ink2);vertical-align:middle}
+.gallery .c-table td:first-child,.gallery .c-table td:nth-child(3){font-family:var(--t-mono);font-size:11px}
+.gallery .c-table tr:last-child td{border-bottom:0}
+.gallery .c-table tbody tr:hover td{background:var(--t-surface)}
+
+/* kpi + progress */
+.gallery .c-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.gallery .c-kpi{border:1px solid var(--t-line);border-radius:var(--t-radius);background:var(--t-surface);padding:11px 13px;box-shadow:var(--t-shadow)}
+.gallery .c-kpi span{font-size:10.5px;color:var(--t-muted);display:block}
+.gallery .c-kpi b{font-family:var(--t-display);font-size:21px;font-weight:var(--t-dw);display:block;line-height:1.2;margin-top:2px;letter-spacing:var(--t-track)}
+.gallery .c-kpi em{font-style:normal;font-size:10px;color:var(--t-ok);font-family:var(--t-mono)}
+.gallery .c-prog{height:6px;background:var(--t-line);border-radius:999px;overflow:hidden;max-width:280px}
+.gallery .c-prog i{display:block;height:100%;width:62%;background:var(--t-accent)}
+
+/* alerts + toast */
+.gallery .c-alert{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border:1px solid var(--t-line);border-left:3px solid var(--t-info);background:var(--t-surface);font-size:12px;border-radius:var(--t-radius-sm);margin-bottom:8px}
+.gallery .c-alert b{display:block;font-size:12px;margin-bottom:1px}
+.gallery .c-alert p{margin:0;color:var(--t-ink2);font-size:11.5px}
+.gallery .c-alert--ok{border-left-color:var(--t-ok)}
+.gallery .c-alert--warn{border-left-color:var(--t-warn)}
+.gallery .c-alert--danger{border-left-color:var(--t-danger)}
+.gallery .c-toast{display:flex;align-items:center;gap:10px;background:var(--t-ink);color:var(--t-bg);padding:10px 13px;font-size:12px;border-radius:var(--t-radius);max-width:440px}
+.gallery .c-toast b{font-weight:600}
+
+/* modal */
+.gallery .c-modal{border:1px solid var(--t-line);background:var(--t-surface);border-radius:var(--t-radius);box-shadow:var(--t-shadow);max-width:400px;padding:18px}
+.gallery .c-modal h5{margin:0 0 5px;font-size:15px;font-family:var(--t-display);font-weight:var(--t-dw);letter-spacing:var(--t-track)}
+.gallery .c-modal p{margin:0;font-size:12px;color:var(--t-ink2);line-height:1.6}
+.gallery .c-modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+
+/* empty + skeleton */
+.gallery .c-empty{border:1px dashed var(--t-line);border-radius:var(--t-radius);padding:22px 16px;text-align:center}
+.gallery .c-empty .ico{width:34px;height:34px;border:1px solid var(--t-line);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--t-mono);font-size:15px;color:var(--t-muted);margin-bottom:7px}
+.gallery .c-empty b{display:block;font-size:13px;margin-bottom:2px}
+.gallery .c-empty p{margin:0 0 10px;font-size:11.5px;color:var(--t-muted)}
+.gallery .c-skel{height:10px;background:var(--t-line);border-radius:999px;margin-bottom:7px;animation:c-pulse 1.6s ease-in-out infinite}
+.gallery .c-skel.w60{width:60%}
+.gallery .c-skel.w80{width:80%}
+
+/* steps + command */
+.gallery .c-steps{display:flex;gap:0;flex-wrap:wrap}
+.gallery .c-step{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--t-muted);padding-right:12px}
+.gallery .c-step i{width:20px;height:20px;border-radius:50%;border:1px solid var(--t-line);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--t-mono);font-size:10px}
+.gallery .c-step.on{color:var(--t-ink)}
+.gallery .c-step.on i{background:var(--t-accent);border-color:var(--t-accent);color:var(--t-on)}
+.gallery .c-cmd{border:1px solid var(--t-line);border-radius:var(--t-radius);background:var(--t-surface);overflow:hidden;max-width:470px;box-shadow:var(--t-shadow)}
+.gallery .c-cmd input{width:100%;border:0;border-bottom:1px solid var(--t-line);background:transparent;color:var(--t-ink);padding:11px 13px;font:400 12.5px/1.5 var(--t-body)}
+.gallery .c-cmd input:focus{outline:2px solid var(--t-accent);outline-offset:-2px}
+.gallery .c-cmd ul{list-style:none;margin:0;padding:5px}
+.gallery .c-cmd li{display:flex;gap:8px;align-items:center;padding:7px 9px;font-size:12px;border-radius:var(--t-radius-sm);color:var(--t-ink2)}
+.gallery .c-cmd li.on{background:var(--t-bg);color:var(--t-ink)}
+.gallery .c-cmd kbd{margin-left:auto;font-family:var(--t-mono);font-size:9px;border:1px solid var(--t-line);padding:1px 5px;border-radius:2px;color:var(--t-muted)}
+
+@keyframes c-pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){
+  .gallery .c-skel,.gallery .is-loading::after{animation:none}
+}
+[data-theme="brutalist"] .c-input,[data-theme="brutalist"] .c-tabs{border-width:2px}
+[data-theme="brutalist"] .c-kpi,[data-theme="brutalist"] .c-modal,[data-theme="brutalist"] .c-cmd,[data-theme="brutalist"] .c-btn{box-shadow:4px 4px 0 var(--t-ink)}
+[data-theme="brutalist"] .c-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--t-ink)}
+[data-theme="brutalist"] .c-badge,[data-theme="brutalist"] .c-switch input{border-radius:0}
+[data-theme="brutalist"] .c-switch input{border:2px solid var(--t-ink)}
+[data-theme="brutalist"] .c-btn--ghost{color:var(--t-accent2)}
+[data-theme="brutalist"] .c-tab.on{background:var(--t-accent);border-bottom-color:var(--t-ink)}
+[data-theme="nordic"] .c-btn{border-radius:10px}
+[data-theme="ops"] .c-kpi b{font-family:var(--t-mono);font-size:19px}
+@media (max-width:700px){
+  .gallery .c-grid{grid-template-columns:1fr}
+  .gallery .c-kpis{grid-template-columns:1fr}
+}
+
+/* ============================================================
+   6. TYPOGRAPHY
+   ============================================================ */
+code{font-family:var(--mono);font-size:.88em;background:var(--paper-2);padding:1px 5px;border:1px solid var(--line);white-space:nowrap}
+.specimen{border:1px solid var(--line);background:var(--card);padding:clamp(18px,3vw,32px);margin:18px 0}
+.specimen .sp-k{font-family:var(--mono);font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:4px}
+.specimen .sp-display{font-family:var(--serif);font-size:clamp(30px,4.6vw,48px);line-height:1.24;letter-spacing:-.015em;font-weight:600;margin:0 0 18px}
+.specimen .sp-h2{font-family:var(--serif);font-size:26px;line-height:1.4;font-weight:600;margin:0 0 10px}
+.specimen .sp-body{font-size:16px;line-height:1.8;max-width:64ch;margin:0 0 12px;color:var(--ink-2)}
+.specimen .sp-small{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
+.specimen .sp-meta{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:16px;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.03em}
+
+.tick-list,.cross-list{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--line)}
+.tick-list li,.cross-list li{display:block;position:relative;padding:9px 0 9px 20px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.tick-list li::before,.cross-list li::before{position:absolute;left:0;top:9px;content:"•";font-family:var(--mono);font-size:14px;line-height:1.7}
+.tick-list li::before{color:var(--ok)}
+.cross-list li::before{color:var(--accent)}
+
+/* ============================================================
+   7. LAYOUT WIREFRAMES
+   ============================================================ */
+.wires{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.wire-card{border:1px solid var(--line);background:var(--card);padding:14px}
+.wire-card h4{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 2px}
+.wire-card .w-note{font-size:11.5px;color:var(--muted);margin:0 0 10px;line-height:1.55;min-height:36px}
+.wire{display:grid;gap:5px;background:#FFFDF7;border:1px solid var(--line);padding:8px}
+.wf{background:#EDE8DB;border:1px solid #D9D2C2;color:#6E665C;font:9px/1.3 var(--mono);display:flex;align-items:center;justify-content:center;text-align:center;padding:3px;min-height:22px}
+.wf.dark{background:#DDD5C5;color:#46423A}
+.wf.accent{background:#E8CFC7;border-color:#C9A79E;color:#7A2C24}
+.wf-row{display:grid;gap:5px}
+.wf-2{grid-template-columns:1fr 1fr}
+.wf-3{grid-template-columns:repeat(3,1fr)}
+.wf-4{grid-template-columns:repeat(4,1fr)}
+.wf-7-5{grid-template-columns:1.4fr 1fr}
+.wf-8-4{grid-template-columns:2fr 1fr}
+.wf-3-9{grid-template-columns:1fr 3fr}
+.wf-5-7{grid-template-columns:1fr 1.4fr}
+.wf-nav{min-height:18px}
+.wf-tall{min-height:56px}
+@media (max-width:760px){.wires{grid-template-columns:1fr}}
+
+/* ============================================================
+   8. COPY / PROMPTS / QA
+   ============================================================ */
+.table-scroll{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line)}
+.table-scroll .doc-table{margin:0;min-width:660px}
+.table-scroll .doc-table th{background:var(--card);padding:9px 12px}
+.table-scroll .doc-table td{padding:10px 12px}
+
+.tone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:16px 0 24px}
+.tone{background:var(--card);padding:14px 15px}
+.tone h4{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 6px;font-weight:500}
+.tone p{font-size:13px;line-height:1.7;margin:0 0 6px;color:var(--ink)}
+.tone .who{font-size:11px;color:var(--muted);margin:0;line-height:1.5}
+
+.prompt{border:1px solid #2A251F;background:#171410;color:#EDE6D8;margin:14px 0;overflow:hidden}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid #2E2820;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#A99F8D}
+.prompt pre{margin:0;padding:14px;overflow:auto;font:400 11.5px/1.7 var(--mono);white-space:pre-wrap;color:#E4DCCB;max-height:460px}
+.prompt .copy-btn{background:#241F18;border:1px solid #3A332A;color:#DCD3C2}
+.prompt .copy-btn:hover{background:#2F2820;color:#fff}
+.prompt .copy-btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+
+.composer{border:1px solid var(--line);background:var(--card);padding:16px;margin:18px 0 8px}
+.composer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.composer label{display:grid;gap:4px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.composer select{font:400 13px/1.4 var(--sans);padding:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:2px;width:100%}
+.composer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.composer-note{font-size:11px;color:var(--muted);margin:0}
+
+.qa-group{margin-top:28px}
+.qa-list{border-top:2px solid var(--ink);margin:0;padding:0;list-style:none}
+.qa-item{display:grid;grid-template-columns:24px 1fr 34px;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.qa-n{font-family:var(--mono);font-size:10px;color:var(--accent);padding-top:3px}
+.qa-item b{display:block;font-size:13.5px;line-height:1.5}
+.qa-item span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:1px}
+.qa-pts{font-family:var(--mono);font-size:9.5px;color:var(--muted);text-align:right;padding-top:3px}
+.bands{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.band{border:1px solid var(--line);background:var(--card);padding:12px 14px}
+.band b{display:block;font-family:var(--serif);font-size:26px;line-height:1.2;font-weight:600}
+.band span{font-size:11.5px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
+@media (max-width:820px){
+  .composer-grid{grid-template-columns:1fr 1fr}
+  .tone-grid{grid-template-columns:1fr}
+  .bands{grid-template-columns:1fr}
+  .qa-item{grid-template-columns:20px 1fr 30px;gap:8px}
+}
+
+/* CSS marker */
+/* ::CSS:: */
+
+/* responsive shell */
+@media (max-width:1080px){
+  .principles{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:960px){
+  .shell{grid-template-columns:1fr}
+  .side{
+    position:fixed;inset:58px 0 auto 0;height:auto;max-height:calc(100vh - 58px);
+    z-index:39;background:var(--paper);border-right:0;border-bottom:1px solid var(--line);
+    display:none;box-shadow:0 18px 40px -24px rgba(23,21,18,.5);
+  }
+  .side.open{display:block}
+  .menu-btn{display:inline-flex}
+  .main{padding-bottom:72px}
+  .grid-3{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:15.5px}
+  .steps{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .principles{grid-template-columns:1fr 1fr}
+  .rule{grid-template-columns:40px minmax(0,1fr);gap:10px}
+  .hero-meta{font-size:10px}
+  section{padding-top:60px;margin-top:60px}
+  .topbar .meta{display:none}
+  .brandmark span{display:none}
+}
+@media print{
+  .topbar,.side,.menu-btn,.copy-btn,.composer{display:none !important}
+  .shell{display:block}
+  .main{padding:0}
+  section{page-break-inside:auto;padding-top:26px;margin-top:26px}
+  .dir,.sample,.box{page-break-inside:avoid}
+  body{background:#fff;font-size:10.5pt}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#intro">ข้ามไปเนื้อหา</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brandmark" href="#intro"><b>Design Direction Playbook</b><span>v1.0 · ธ.ค. 2026</span></a>
+    <span class="meta">Full-Stack Team · ใช้ภายในทีม</span>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">สารบัญ</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side" id="side">
+    <p class="side-title">สารบัญ</p>
+    <nav id="toc">
+      <a href="#intro"><span class="n">00</span><span>บทนำและวิธีใช้</span></a>
+      <a href="#rules"><span class="n">01</span><span>กติกา 12 ข้อ</span></a>
+      <a href="#directions"><span class="n">02</span><span>แปดทิศทางดีไซน์</span></a>
+      <a href="#components"><span class="n">03</span><span>คลังคอมโพเนนต์</span></a>
+      <a href="#type"><span class="n">04</span><span>อักษรไทยและจังหวะ</span></a>
+      <a href="#layouts"><span class="n">05</span><span>โครงหน้าสำเร็จรูป</span></a>
+      <a href="#copy"><span class="n">06</span><span>ถ้อยคำภาษาไทย</span></a>
+      <a href="#prompts"><span class="n">07</span><span>ชุดคำสั่งสำหรับ AI</span></a>
+      <a href="#qa"><span class="n">08</span><span>ตรวจงานก่อนส่ง</span></a>
+    </nav>
+    <div class="side-foot">
+      <b>เริ่มเร็วใน 3 นาที</b>
+      เลือกทิศทางในหน้า 02 แล้วคัดลอกสัญญาดีไซน์จากหน้า 07 ไปวางก่อนสั่ง AI ทุกครั้ง
+    </div>
+  </aside>
+
+  <main class="main">
+    <section id="intro">
+      <div class="wrap">
+        <p class="kicker">Design Direction Playbook</p>
+        <h1>ออกแบบให้ดูมีคนทำ<br>ไม่ใช่ให้ <span class="mark">AI เดา</span></h1>
+        <p class="lede">แปดทิศทางดีไซน์ที่บุคลิกต่างกันจริง พร้อมโทเคน คอมโพเนนต์ ถ้อยคำภาษาไทย และชุดคำสั่งสำหรับสั่ง AI เพื่อให้งานของคุณไม่จมอยู่ในเทมเพลตม่วง ๆ แบบเดิม</p>
+        <div class="hero-meta">
+          <span>8 ทิศทาง</span><span>40+ องค์ประกอบ</span><span>20 ข้อตรวจ</span><span>ใช้ได้ทั้งเว็บและแอป</span>
+        </div>
+        <div class="hero-note"><b>อ่านก่อนเริ่ม:</b> ตัวอย่างทุกทิศทางคือหน้าจอเดียวกันของผลิตภัณฑ์สมมติ “คิวดี” คลินิกเวชกรรม เพื่อให้เทียบบุคลิกได้ในเงื่อนไขเดียวกัน ไม่ใช่การโชว์ภาพสวยคนละเรื่อง</div>
+
+        <div class="steps">
+          <div class="step"><span class="n">ขั้นที่ 1</span><b>เลือกทิศทาง</b><p>ดูตัวอย่างหน้าจอเดียวกันใน 8 บุคลิก แล้วเลือก 1 ทิศทางต่อผลิตภัณฑ์ ไม่ใช่ผสมหลายทิศทางในหน้าเดียว</p></div>
+          <div class="step"><span class="n">ขั้นที่ 2</span><b>คัดลอกสัญญาดีไซน์</b><p>เอาโทเคนและกฎจากหน้า 07 ไปวางก่อนสั่ง AI ทุกครั้ง เพื่อล็อกสี ตัวอักษร ระยะ และสิ่งที่ห้ามทำ</p></div>
+          <div class="step"><span class="n">ขั้นที่ 3</span><b>ตรวจด้วยรายการ QA</b><p>ก่อนส่งงานไล่เช็ก 20 ข้อในหน้า 08 แล้วแก้เฉพาะข้อที่ไม่ผ่าน ไม่ต้องรื้อทั้งหน้า</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">บทที่ 01</p>
+          <h2>12 สัญญาณความเชยแบบ AI</h2>
+          <p class="lede">ทุกข้อคือสิ่งที่เห็นได้บ่อยในงานที่สั่ง AI แล้วปล่อยผ่าน จำอาการไว้ แล้วแก้ที่ต้นเหตุ ไม่ใช่แค่เปลี่ยนสี</p>
+        </div>
+
+        <ol class="rules">
+          <li class="rule"><span class="rule-n">01</span><div><h3>ม่วงไล่เฉดกับวงกลมเบลอ</h3><p class="bad">พื้นหลัง gradient ม่วง-ฟ้า มีวงกลมเบลอลอยอยู่หลัง hero</p><p class="fix">ใช้พื้นสีเดียว (กระดาษหรือหมึก) แล้วให้สีเน้นหนึ่งสีทำงานในจุดที่อยากให้คนกด</p></div></li>
+          <li class="rule"><span class="rule-n">02</span><div><h3>การ์ดมุมโค้งเท่ากันทั้งหน้า</h3><p class="bad">ทุกกล่อง radius 16-24px เงานุ่มฟุ้งจนแยกชั้นไม่ออก</p><p class="fix">เลือกนโยบายเดียวต่อโปรเจกต์: คม (0-2px + เส้น), นุ่ม (10-14px + เงา 1 ชั้น), หรือแข็ง (0px + เงา offset)</p></div></li>
+          <li class="rule"><span class="rule-n">03</span><div><h3>ฟอนต์คู่เดียวทั้งโลก</h3><p class="bad">Inter หรือ Sarabun น้ำหนัก 400 กับ 700 ทุกหัวข้อ ทุกปุ่ม</p><p class="fix">display หนึ่งตัวที่มีบุคลิก + body ที่อ่านง่าย ใช้ 3 น้ำหนักพอ และปรับ tracking เฉพาะข้อความ Latin</p></div></li>
+          <li class="rule"><span class="rule-n">04</span><div><h3>Hero จัดกลางทุกหน้า</h3><p class="bad">หัวข้อ 2 บรรทัด ปุ่มคู่ ภาพลอยกลางจอ เหมือนกันทุกโปรเจกต์</p><p class="fix">จัดซ้ายบนกริด 12 คอลัมน์ สัดส่วน 7/5 และมีหลักฐานใต้ปุ่ม (โลโก้ลูกค้า ตัวเลข หรือผลลัพธ์จริง)</p></div></li>
+          <li class="rule"><span class="rule-n">05</span><div><h3>อิโมจิเป็นไอคอน</h3><p class="bad">ใช้ไอคอนอีโมจิหรือไอคอนคนละชุดแทนไอคอนจริง เพราะหาไอคอนไม่ทัน</p><p class="fix">ใช้ไอคอนชุดเดียว เส้น 2px ขนาด 20 หรือ 24 และมีข้อความกำกับเสมอเมื่อความหมายสำคัญ</p></div></li>
+          <li class="rule"><span class="rule-n">06</span><div><h3>คำโฆษณาลอย ๆ</h3><p class="bad">“โซลูชันครบวงจร” “ยกระดับประสบการณ์” “ล้ำสมัย”</p><p class="fix">เขียนสิ่งที่ผู้ใช้ทำได้จริงและผลที่วัดได้ เช่น “ปิดคิวใน 3 คลิก” พร้อมตัวเลขที่มีแหล่งที่มา</p></div></li>
+          <li class="rule"><span class="rule-n">07</span><div><h3>ระยะห่างเท่ากันหมด 24px</h3><p class="bad">ทุกอย่างห่างกัน 24px จนไม่มีจังหวะในกลุ่มและระหว่างกลุ่ม</p><p class="fix">ใช้สเกล 4/8 และสามระดับ: ในกลุ่ม 8-12, ระหว่างกลุ่ม 24-32, ระหว่าง section 72-120</p></div></li>
+          <li class="rule"><span class="rule-n">08</span><div><h3>เทาอ่อนบนขาวทั้งหน้า</h3><p class="bad">ตัวอักษรสี #6B7280 บนพื้นขาวทุกบรรทัดจนอ่านยาก</p><p class="fix">ใช้ข้อความสามระดับ (ink / ink-2 / muted) และคุมคอนทราสต์ขั้นต่ำ 4.5:1 สำหรับข้อความปกติ</p></div></li>
+          <li class="rule"><span class="rule-n">09</span><div><h3>ปุ่ม primary หลายปุ่ม</h3><p class="bad">ในหน้าเดียวมีปุ่มสีเข้ม 3-4 ปุ่มแย่งกันเด่น</p><p class="fix">หนึ่งหน้าจอมี primary ได้หนึ่งจุด ที่เหลือเป็น secondary หรือ ghost และวางลำดับตามสิ่งที่ควรเกิดก่อน</p></div></li>
+          <li class="rule"><span class="rule-n">10</span><div><h3>สามการ์ดเท่ากันทุก section</h3><p class="bad">ฟีเจอร์ 3 ใบ ขนาดเท่ากัน เรียงกันทุกช่วงของหน้า</p><p class="fix">สลับ 2/3/4 คอลัมน์ มี section ที่เป็นการ์ดเดียวเต็มความกว้าง และมี section ที่ไม่ใช้กล่องเลย</p></div></li>
+          <li class="rule"><span class="rule-n">11</span><div><h3>Hover เด้ง scale 1.05</h3><p class="bad">ทุกอย่างขยับขยายเมื่อชี้ เพราะคิดว่าแปลว่า interactive</p><p class="fix">120-180ms เปลี่ยนสี เส้นขอบ หรือตำแหน่ง 1-2px ไม่เปลี่ยนขนาด และเคารพ prefers-reduced-motion</p></div></li>
+          <li class="rule"><span class="rule-n">12</span><div><h3>ข้อความปลอมในงานส่ง</h3><p class="bad">Lorem ipsum หรือ “ชื่อสินค้า” ค้างอยู่ในหน้าที่ส่งลูกค้า</p><p class="fix">ใส่ข้อความจริงภาษาไทย ตัวเลขสมจริง และถ้าเป็นข้อมูลตัวอย่างให้ติดป้ายว่าเป็นตัวอย่าง</p></div></li>
+        </ol>
+
+        <div class="principles">
+          <div class="pr"><b>ลำดับชั้นก่อนลวดลาย</b><span>ถ้าคนยังไม่รู้ว่ามองอะไรก่อน อย่าเพิ่ม decoration</span></div>
+          <div class="pr"><b>ให้ตัวอักษรทำงาน</b><span>ขนาด น้ำหนัก และที่ว่าง แก้ปัญหาได้มากกว่าสี</span></div>
+          <div class="pr"><b>สีเน้นเดียว</b><span>หนึ่งสีที่กล้า ดีกว่าห้าสีพาสเทลที่ไม่มีใครจำ</span></div>
+          <div class="pr"><b>กริดต้องมองเห็น</b><span>ขอบซ้ายต้องตรงกัน แม้คนดูจะไม่รู้ว่ามีกริด</span></div>
+          <div class="pr"><b>ที่ว่างคือองค์ประกอบ</b><span>การเว้นคือการบอกว่าอะไรสำคัญ ไม่ใช่ที่เหลือ</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="directions">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">บทที่ 02</p>
+          <h2>แปดทิศทางดีไซน์</h2>
+          <p class="lede">ทุกทิศทางใช้หน้าจอเดียวกันของ “คิวดี” เพื่อให้เห็นความต่างของบุคลิก ไม่ใช่ความต่างของคอนเทนต์ เลือกหนึ่งทิศทางต่อผลิตภัณฑ์ แล้วใช้โทเคนชุดนั้นทั้งโปรเจกต์</p>
+        </div>
+
+        <table class="doc-table">
+          <thead><tr><th>ลักษณะงาน</th><th>ทิศทางที่เข้ากัน</th><th>เหตุผลสั้น ๆ</th></tr></thead>
+          <tbody>
+            <tr><td>บริการที่ขายความเชี่ยวชาญ</td><td>01 Editorial · 05 Nordic</td><td>ต้องการความน่าเชื่อถือและความเป็นมิตร</td></tr>
+            <tr><td>เครื่องมือ B2B / data product</td><td>02 Swiss · 08 Ops</td><td>คนใช้ต้องอ่านข้อมูลเร็วและเทียบกันได้</td></tr>
+            <tr><td>แบรนด์วัยรุ่น / event / creator</td><td>03 Hard Edge</td><td>ต้องจำได้และกล้าแตกต่าง</td></tr>
+            <tr><td>Devtool / observability / docs</td><td>04 Terminal</td><td>ผู้ใช้อยู่ในโหมดทำงานและคุ้นกับความหนาแน่น</td></tr>
+            <tr><td>Hospitality / อสังหา / ของหรู</td><td>06 Quiet Luxury</td><td>ขายความเงียบและรายละเอียด ไม่ใช่สีสัน</td></tr>
+            <tr><td>Portfolio / สินค้าน้อยชิ้น</td><td>07 Ma</td><td>ที่ว่างคือพระเอก ต้องกล้าเว้น</td></tr>
+            <tr><td>หลังบ้านที่ใช้ทุกวัน</td><td>08 Ops</td><td>ความเร็วและความชัดสำคัญกว่าความสวย</td></tr>
+          </tbody>
+        </table>
+
+        <article class="dir" data-dir="editorial" id="dir-01">
+          <header class="dir-head">
+            <span class="dir-num">01</span>
+            <div>
+              <h3 class="dir-name">Editorial Ink <span>บรรณาธิการร่วมสมัย</span></h3>
+              <p class="dir-mood">สุขุม · เป็นผู้ใหญ่ · น่าเชื่อถือ</p>
+            </div>
+            <div class="dir-tags"><span class="tag">คลินิก</span><span class="tag">สื่อ/บทความ</span><span class="tag">การศึกษา</span></div>
+          </header>
+          <p class="dir-desc">ความน่าเชื่อถือในทิศนี้มาจากตัวอักษรมีเชิงกับเส้นคั่นบาง ๆ ไม่ใช่เงานุ่มหรือสีฟ้า หน้าจะดูเหมือนสิ่งพิมพ์ที่มีคนเลือกฟอนต์และจัดหน้าเอง</p>
+          <div class="dir-meta">
+            <div><h4>เหมาะกับ</h4><p>เว็บบริการที่ขายความเชี่ยวชาญ เช่น คลินิก กฎหมาย การเงิน หรือสื่อสายความรู้</p></div>
+            <div><h4>จุดแข็ง</h4><p>อ่านยาวสบาย ดูมีที่มา และไม่ซ้ำเทมเพลต SaaS ที่เห็นกันบ่อย</p></div>
+            <div><h4>ระวัง</h4><p>ต้องมีลำดับชั้นชัดและข้อความคุณภาพดี ถ้าเนื้อหาอ่อนจะดูจืดทันที</p></div>
+          </div>
+          <div class="pal">
+            <div class="sw"><i style="background:#F7F4EC"></i><b>#F7F4EC</b><span>Paper · พื้น</span></div>
+            <div class="sw"><i style="background:#14110F"></i><b>#14110F</b><span>Ink · ตัวอักษร</span></div>
+            <div class="sw"><i style="background:#A8342A"></i><b>#A8342A</b><span>Chada · เน้น</span></div>
+            <div class="sw"><i style="background:#1F4E46"></i><b>#1F4E46</b><span>Pine · รอง</span></div>
+            <div class="sw"><i style="background:#6E665C"></i><b>#6E665C</b><span>Muted · ข้อความรอง</span></div>
+            <div class="sw"><i style="background:#DDD5C5"></i><b>#DDD5C5</b><span>Rule · เส้น</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Display</dt><dd>Fraunces + Noto Serif Thai 600</dd></div>
+            <div><dt>Body</dt><dd>IBM Plex Sans Thai 300-600</dd></div>
+            <div><dt>สเกล</dt><dd>1.25 · ฐาน 16px · line-height ไทย 1.7</dd></div>
+            <div><dt>รูปทรง</dt><dd>radius 2px · เส้น 1px · ไม่ใช้เงา</dd></div>
+          </dl>
+          <p class="sample-cap">หน้าจอเดียวกัน · ทิศทาง 01</p>
+          <div class="sample-slot"></div>
+          <div class="dos">
+            <div><h4 class="good">ควรทำ</h4><ul><li>ใช้เส้นคั่นแทนการใส่กล่อง</li><li>หัวข้อ 2 บรรทัดพอ แล้วปล่อยให้เนื้อหาหายใจ</li><li>ปล่อยขอบซ้ายกว้างและตรงกันทุกบล็อก</li></ul></div>
+            <div><h4 class="bad">เลี่ยง</h4><ul><li>เงานุ่มหรือ gradient บนพื้นกระดาษ</li><li>ปุ่มโค้งมนกับไอคอนมันวาว</li><li>ตัวอักษรเนื้อหาต่ำกว่า 15px</li></ul></div>
+          </div>
+          <details class="tok">
+            <summary>โทเคน CSS · Editorial Ink</summary>
+            <div class="tok-body"><button class="copy-btn" data-copy-el="tok-01">คัดลอก</button><pre id="tok-01">[data-theme="editorial"]{
+  --t-bg:#F7F4EC;      --t-surface:#FFFCF5;
+  --t-ink:#14110F;     --t-ink2:#3B3730;
+  --t-muted:#6E665C;   --t-line:#DDD5C5;
+  --t-accent:#A8342A;  --t-accent2:#1F4E46;
+  --t-on:#FFF8F0;
+  --t-radius:2px;      --t-bw:1px;
+  --t-shadow:none;
+  --t-display:"Fraunces","Noto Serif Thai",Georgia,serif;
+  --t-body:"IBM Plex Sans Thai",system-ui,sans-serif;
+  --t-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:600;          --t-track:-.012em;
+}</pre></div>
+          </details>
+        </article>
+
+        <article class="dir" data-dir="swiss" id="dir-02">
+          <header class="dir-head">
+            <span class="dir-num">02</span>
+            <div>
+              <h3 class="dir-name">Swiss Signal <span>กริดสวิส</span></h3>
+              <p class="dir-mood">ตรงไปตรงมา · มีระบบ · ไม่ประจบ</p>
+            </div>
+            <div class="dir-tags"><span class="tag">B2B</span><span class="tag">Data product</span><span class="tag">รายงาน</span></div>
+          </header>
+          <p class="dir-desc">กริดที่ตรงเป๊ะ ตัวเลขขนาดใหญ่ และแดงจุดเดียว ทิศนี้เหมาะกับงานที่คนต้องอ่านข้อมูลเร็ว ๆ แล้วตัดสินใจ ไม่ต้องเอาใจใครด้วยลวดลาย</p>
+          <div class="dir-meta">
+            <div><h4>เหมาะกับ</h4><p>เครื่องมือ B2B, แดชบอร์ดวิเคราะห์, รายงานที่ต้องเทียบตัวเลข</p></div>
+            <div><h4>จุดแข็ง</h4><p>ชัด อ่านเร็ว และดูเป็นระบบโดยไม่ต้องพึ่งไอคอนหรือภาพประกอบ</p></div>
+            <div><h4>ระวัง</h4><p>ถ้าเนื้อหาน้อยจะดูแข็งและโล่ง ต้องคุมการจัดวางให้ตรงเป๊ะทุกจุด</p></div>
+          </div>
+          <div class="pal">
+            <div class="sw"><i style="background:#FFFFFF"></i><b>#FFFFFF</b><span>White · พื้น</span></div>
+            <div class="sw"><i style="background:#0A0A0A"></i><b>#0A0A0A</b><span>Black · ตัวอักษร</span></div>
+            <div class="sw"><i style="background:#D91E14"></i><b>#D91E14</b><span>Signal · เน้น</span></div>
+            <div class="sw"><i style="background:#6B6B6B"></i><b>#6B6B6B</b><span>Gray · ข้อความรอง</span></div>
+            <div class="sw"><i style="background:#F6F6F6"></i><b>#F6F6F6</b><span>Fog · พื้นรอง</span></div>
+            <div class="sw"><i style="background:#E2E2E2"></i><b>#E2E2E2</b><span>Rule · เส้น</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Display</dt><dd>Archivo 700 + IBM Plex Sans Thai 600</dd></div>
+            <div><dt>Body</dt><dd>IBM Plex Sans Thai 400-600</dd></div>
+            <div><dt>สเกล</dt><dd>1.333 · ฐาน 16px · tracking -0.03em เฉพาะ Latin</dd></div>
+            <div><dt>รูปทรง</dt><dd>radius 0 · เส้น 1px · ไม่ใช้เงา</dd></div>
+          </dl>
+          <p class="sample-cap">หน้าจอเดียวกัน · ทิศทาง 02</p>
+          <div class="sample-slot"></div>
+          <div class="dos">
+            <div><h4 class="good">ควรทำ</h4><ul><li>จัดซ้ายทุกอย่าง รวมถึงหัวข้อใหญ่</li><li>ให้ตัวเลขเป็นพระเอกและจัดคอลัมน์ตรงกัน</li><li>ใช้พื้นที่ว่างเป็นส่วนหนึ่งของกริด</li></ul></div>
+            <div><h4 class="bad">เลี่ยง</h4><ul><li>ไอคอนตกแต่งที่ไม่ช่วยให้อ่านเร็วขึ้น</li><li>มุมโค้งและเงาการ์ด</li><li>สีเกินสองสีบวกแดงหนึ่งสี</li></ul></div>
+          </div>
+          <details class="tok">
+            <summary>โทเคน CSS · Swiss Signal</summary>
+            <div class="tok-body"><button class="copy-btn" data-copy-el="tok-02">คัดลอก</button><pre id="tok-02">[data-theme="swiss"]{
+  --t-bg:#FFFFFF;      --t-surface:#F6F6F6;
+  --t-ink:#0A0A0A;     --t-ink2:#2E2E2E;
+  --t-muted:#6B6B6B;   --t-line:#E2E2E2;
+  --t-accent:#D91E14;  --t-accent2:#111111;
+  --t-on:#FFFFFF;
+  --t-radius:0px;      --t-bw:1px;
+  --t-shadow:none;
+  --t-display:"Archivo","IBM Plex Sans Thai",Helvetica,sans-serif;
+  --t-body:"IBM Plex Sans Thai","Archivo",Helvetica,sans-serif;
+  --t-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:700;          --t-track:-.03em;
+}</pre></div>
+          </details>
+        </article>
+
+        <article class="dir" data-dir="brutalist" id="dir-03">
+          <header class="dir-head">
+            <span class="dir-num">03</span>
+            <div>
+              <h3 class="dir-name">Hard Edge <span>นีโอบรูทัล</span></h3>
+              <p class="dir-mood">กล้า · ตลกแห้ง · ไม่ทางการ</p>
+            </div>
+            <div class="dir-tags"><span class="tag">วัยรุ่น</span><span class="tag">Event</span><span class="tag">Creator</span></div>
+          </header>
+          <p class="dir-desc">เส้นหนา เงาแข็ง และสีเปรี้ยวทำให้หน้าจำได้ทันที แต่ต้องกล้าเว้นที่ว่าง ไม่อย่างนั้นจะกลายเป็นป้ายโฆษณาที่ตะโกนทั้งหน้า</p>
+          <div class="dir-meta">
+            <div><h4>เหมาะกับ</h4><p>แบรนด์วัยรุ่น, event, เครื่องมือ creator หรือสินค้าที่อยากดูเป็นคนทำมากกว่าองค์กร</p></div>
+            <div><h4>จุดแข็ง</h4><p>จำง่ายและไม่ซ้ำงาน AI ที่ทุกอย่างนุ่มและโค้ง</p></div>
+            <div><h4>ระวัง</h4><p>ถ้าใช้เส้นหนา เงา และสีเปรี้ยวพร้อมกันทุกองค์ประกอบจะรกและอ่านยาก</p></div>
+          </div>
+          <div class="pal">
+            <div class="sw"><i style="background:#F2EFE4"></i><b>#F2EFE4</b><span>Bone · พื้น</span></div>
+            <div class="sw"><i style="background:#111111"></i><b>#111111</b><span>Ink · ตัวอักษร</span></div>
+            <div class="sw"><i style="background:#E3FF3F"></i><b>#E3FF3F</b><span>Acid · เน้น</span></div>
+            <div class="sw"><i style="background:#2447FF"></i><b>#2447FF</b><span>Blue · ลิงก์</span></div>
+            <div class="sw"><i style="background:#FFFFFF"></i><b>#FFFFFF</b><span>White · พื้นการ์ด</span></div>
+            <div class="sw"><i style="background:#5A5A5A"></i><b>#5A5A5A</b><span>Gray · ข้อความรอง</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Display</dt><dd>Archivo Black + Kanit 800</dd></div>
+            <div><dt>Body</dt><dd>IBM Plex Sans Thai 400-600</dd></div>
+            <div><dt>สเกล</dt><dd>1.25 · ฐาน 16px · ป้าย mono 10px</dd></div>
+            <div><dt>รูปทรง</dt><dd>radius 0 · เส้น 2px · เงา 5px 5px 0</dd></div>
+            <div><dt>สีเน้น</dt><dd>ใช้เป็นพื้นหรือไฮไลต์เท่านั้น ไม่ใช้เป็นสีตัวอักษร</dd></div>
+          </dl>
+          <p class="sample-cap">หน้าจอเดียวกัน · ทิศทาง 03</p>
+          <div class="sample-slot"></div>
+          <div class="dos">
+            <div><h4 class="good">ควรทำ</h4><ul><li>ขอบหนาให้ทุกกล่องอย่างสม่ำเสมอ</li><li>ปุ่มมีเงาแข็งและกดแล้วยุบลง 2px</li><li>ป้าย mono ตัวเล็กเพื่อบอกบริบท</li></ul></div>
+            <div><h4 class="bad">เลี่ยง</h4><ul><li>gradient และเงานุ่ม</li><li>มุมโค้งทุกขนาด</li><li>ตัวอักษรบางหรือสีพาสเทล</li></ul></div>
+          </div>
+          <details class="tok">
+            <summary>โทเคน CSS · Hard Edge</summary>
+            <div class="tok-body"><button class="copy-btn" data-copy-el="tok-03">คัดลอก</button><pre id="tok-03">[data-theme="brutalist"]{
+  --t-bg:#F2EFE4;      --t-surface:#FFFFFF;
+  --t-ink:#111111;     --t-ink2:#222222;
+  --t-muted:#5A5A5A;   --t-line:#111111;
+  --t-accent:#E3FF3F;  --t-accent2:#2447FF;
+  --t-on:#111111;
+  --t-radius:0px;      --t-bw:2px;
+  --t-shadow:5px 5px 0 #111111;
+  --t-display:"Archivo Black","Kanit",sans-serif;
+  --t-body:"IBM Plex Sans Thai","Archivo",sans-serif;
+  --t-mono:"Space Mono",ui-monospace,monospace;
+  --t-dw:800;          --t-track:0em;
+}</pre></div>
+          </details>
+        </article>
+
+        <article class="dir" data-dir="terminal" id="dir-04">
+          <header class="dir-head">
+            <span class="dir-num">04</span>
+            <div>
+              <h3 class="dir-name">Night Terminal <span>คอนโซลนักพัฒนา</span></h3>
+              <p class="dir-mood">เงียบ · แม่น · ไว้ใจได้</p>
+            </div>
+            <div class="dir-tags"><span class="tag">Devtool</span><span class="tag">Observability</span><span class="tag">Docs</span></div>
+          </header>
+          <p class="dir-desc">พื้นเข้ม ตัวเลขเรียงเป็นคอลัมน์ และสีเขียวที่ใช้เฉพาะสถานะสำคัญ ทิศนี้ทำให้คนใช้รู้ว่ากำลังอยู่ในเครื่องมือที่ทำงานจริง ไม่ใช่หน้าโปรโมต</p>
+          <div class="dir-meta">
+            <div><h4>เหมาะกับ</h4><p>Devtool, ระบบ monitoring, เอกสารเทคนิค และหลังบ้านที่ใช้ทุกวัน</p></div>
+            <div><h4>จุดแข็ง</h4><p>หนาแน่นแต่อ่านง่ายในที่มืด ตัวเลขตรงกัน และสถานะเด่นชัด</p></div>
+            <div><h4>ระวัง</h4><p>คนทั่วไปอาจรู้สึกเข้าถึงยาก และตัวอักษรเล็กเกินไปจะล้าตาเร็ว</p></div>
+          </div>
+          <div class="pal">
+            <div class="sw"><i style="background:#0B0D0E"></i><b>#0B0D0E</b><span>Void · พื้น</span></div>
+            <div class="sw"><i style="background:#121618"></i><b>#121618</b><span>Panel · พื้นรอง</span></div>
+            <div class="sw"><i style="background:#E6EDF3"></i><b>#E6EDF3</b><span>Text · ตัวอักษร</span></div>
+            <div class="sw"><i style="background:#3DDC84"></i><b>#3DDC84</b><span>Signal · เน้น</span></div>
+            <div class="sw"><i style="background:#F0B429"></i><b>#F0B429</b><span>Amber · เตือน</span></div>
+            <div class="sw"><i style="background:#8B969F"></i><b>#8B969F</b><span>Dim · ข้อความรอง</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Display</dt><dd>IBM Plex Sans Thai 600 + JetBrains Mono</dd></div>
+            <div><dt>Body</dt><dd>IBM Plex Sans Thai 400 · mono สำหรับ label</dd></div>
+            <div><dt>สเกล</dt><dd>ฐาน 13-14px · line-height 1.55 · หนาแน่นได้</dd></div>
+            <div><dt>รูปทรง</dt><dd>radius 4px · เส้น 1px · ไม่ใช้เงา</dd></div>
+          </dl>
+          <p class="sample-cap">หน้าจอเดียวกัน · ทิศทาง 04</p>
+          <div class="sample-slot"></div>
+          <div class="dos">
+            <div><h4 class="good">ควรทำ</h4><ul><li>ใช้ mono กับ label ตัวเลข และ path</li><li>สถานะเป็นจุดสีบวกข้อความ ไม่ใช้สีอย่างเดียว</li><li>ปล่อยให้ตารางหนาแน่นได้ถ้าคนใช้ต้องการเทียบข้อมูล</li></ul></div>
+            <div><h4 class="bad">เลี่ยง</h4><ul><li>ฟอนต์มีเชิงบนพื้นเข้ม</li><li>เงาและขอบมน</li><li>สีสดเกินสองสีในหน้าเดียว</li></ul></div>
+          </div>
+          <details class="tok">
+            <summary>โทเคน CSS · Night Terminal</summary>
+            <div class="tok-body"><button class="copy-btn" data-copy-el="tok-04">คัดลอก</button><pre id="tok-04">[data-theme="terminal"]{
+  --t-bg:#0B0D0E;      --t-surface:#121618;
+  --t-ink:#E6EDF3;     --t-ink2:#C3CCD4;
+  --t-muted:#8B969F;   --t-line:#242C31;
+  --t-accent:#3DDC84;  --t-accent2:#F0B429;
+  --t-on:#06130B;
+  --t-radius:4px;      --t-bw:1px;
+  --t-shadow:none;
+  --t-display:"IBM Plex Sans Thai","JetBrains Mono",sans-serif;
+  --t-body:"IBM Plex Sans Thai","JetBrains Mono",sans-serif;
+  --t-mono:"JetBrains Mono",ui-monospace,monospace;
+  --t-dw:600;          --t-track:0em;
+}</pre></div>
+          </details>
+        </article>
+
+        <article class="dir" data-dir="nordic" id="dir-05">
+          <header class="dir-head">
+            <span class="dir-num">05</span>
+            <div>
+              <h3 class="dir-name">Soft Nordic <span>อบอุ่นสแกนดิเนเวีย</span></h3>
+              <p class="dir-mood">เป็นมิตร · สงบ · ใส่ใจ</p>
+            </div>
+            <div class="dir-tags"><span class="tag">สุขภาพ</span><span class="tag">การศึกษา</span><span class="tag">Consumer app</span></div>
+          </header>
+          <p class="dir-desc">สีเอิร์ธโทน มุมโค้งน้อย ๆ และเงาบางชั้นเดียวทำให้หน้าดูอบอุ่นและมีมือคนทำ แต่ต้องมีสีเน้นที่กล้าพอ ไม่อย่างนั้นจะกลายเป็นเทมเพลต wellness</p>
+          <div class="dir-meta">
+            <div><h4>เหมาะกับ</h4><p>บริการสุขภาพ การศึกษา แอปสำหรับครอบครัว และทีมที่ขายความไว้ใจ</p></div>
+            <div><h4>จุดแข็ง</h4><p>เป็นมิตร เข้าถึงง่าย และดูใส่ใจโดยไม่ต้องใช้ภาพเด็กยิ้ม</p></div>
+            <div><h4>ระวัง</h4><p>เสี่ยงดู generic ที่สุดในทั้งแปดแบบ ถ้าทุกอย่างโค้งและใช้สีพาสเทลเหมือนกัน</p></div>
+          </div>
+          <div class="pal">
+            <div class="sw"><i style="background:#FAF7F1"></i><b>#FAF7F1</b><span>Linen · พื้น</span></div>
+            <div class="sw"><i style="background:#FFFFFF"></i><b>#FFFFFF</b><span>White · พื้นการ์ด</span></div>
+            <div class="sw"><i style="background:#2A2823"></i><b>#2A2823</b><span>Bark · ตัวอักษร</span></div>
+            <div class="sw"><i style="background:#5C6B4E"></i><b>#5C6B4E</b><span>Sage · เน้น</span></div>
+            <div class="sw"><i style="background:#9E5639"></i><b>#9E5639</b><span>Clay · รอง</span></div>
+            <div class="sw"><i style="background:#E6DFD2"></i><b>#E6DFD2</b><span>Rule · เส้น</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Display</dt><dd>Fraunces + Noto Serif Thai 500</dd></div>
+            <div><dt>Body</dt><dd>Inter + IBM Plex Sans Thai 400</dd></div>
+            <div><dt>สเกล</dt><dd>1.2 · ฐาน 16px · line-height 1.7</dd></div>
+            <div><dt>รูปทรง</dt><dd>radius 14px · เส้น 1px · เงา 1 ชั้นนุ่ม</dd></div>
+          </dl>
+          <p class="sample-cap">หน้าจอเดียวกัน · ทิศทาง 05</p>
+          <div class="sample-slot"></div>
+          <div class="dos">
+            <div><h4 class="good">ควรทำ</h4><ul><li>ใช้ sage เป็น primary และ clay เป็น accent</li><li>ใส่ภาพถ่ายธรรมชาติที่มีแสงจริง</li><li>ใช้การ์ดเท่าที่จำเป็นจริง ๆ</li></ul></div>
+            <div><h4 class="bad">เลี่ยง</h4><ul><li>ม่วงพาสเทลคู่ชมพู</li><li>radius 24px ทุกองค์ประกอบ</li><li>อิโมจิแทนไอคอน</li></ul></div>
+          </div>
+          <details class="tok">
+            <summary>โทเคน CSS · Soft Nordic</summary>
+            <div class="tok-body"><button class="copy-btn" data-copy-el="tok-05">คัดลอก</button><pre id="tok-05">[data-theme="nordic"]{
+  --t-bg:#FAF7F1;      --t-surface:#FFFFFF;
+  --t-ink:#2A2823;     --t-ink2:#4C4841;
+  --t-muted:#767065;   --t-line:#E6DFD2;
+  --t-accent:#5C6B4E;  --t-accent2:#9E5639;
+  --t-on:#FBFCF7;
+  --t-radius:14px;     --t-bw:1px;
+  --t-shadow:0 1px 2px rgba(42,40,35,.06),0 10px 24px -14px rgba(42,40,35,.22);
+  --t-display:"Fraunces","Noto Serif Thai",Georgia,serif;
+  --t-body:"Inter","IBM Plex Sans Thai",system-ui,sans-serif;
+  --t-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:500;          --t-track:-.015em;
+}</pre></div>
+          </details>
+        </article>
+
+        <article class="dir" data-dir="luxury" id="dir-06">
+          <header class="dir-head">
+            <span class="dir-num">06</span>
+            <div>
+              <h3 class="dir-name">Quiet Luxury <span>หรูเงียบ</span></h3>
+              <p class="dir-mood">เก็บงำ · ประณีต · แพง</p>
+            </div>
+            <div class="dir-tags"><span class="tag">Hospitality</span><span class="tag">อสังหา</span><span class="tag">ของหรู</span></div>
+          </header>
+          <p class="dir-desc">พื้นที่สีเข้ม ตัวอักษรบางที่เว้นระยะ และทองที่ใช้เพียงเส้นเล็ก ๆ ทิศนี้ขายความเงียบ ไม่ได้ขายความมันวาว</p>
+          <div class="dir-meta">
+            <div><h4>เหมาะกับ</h4><p>โรงแรม ร้านอาหาร อสังหาริมทรัพย์ เครื่องประดับ และบริการส่วนตัว</p></div>
+            <div><h4>จุดแข็ง</h4><p>ดูแพงและตั้งใจ เพราะทุกอย่างถูกเว้นและย่อส่วนอย่างระวัง</p></div>
+            <div><h4>ระวัง</h4><p>ตัวอักษรบางอ่านยากบนจอเล็ก และต้องมีภาพถ่ายคุณภาพสูงจริง ๆ</p></div>
+          </div>
+          <div class="pal">
+            <div class="sw"><i style="background:#16110E"></i><b>#16110E</b><span>Espresso · พื้น</span></div>
+            <div class="sw"><i style="background:#1E1815"></i><b>#1E1815</b><span>Panel · พื้นรอง</span></div>
+            <div class="sw"><i style="background:#F0E8DC"></i><b>#F0E8DC</b><span>Bone · ตัวอักษร</span></div>
+            <div class="sw"><i style="background:#C9A54F"></i><b>#C9A54F</b><span>Champagne · เน้น</span></div>
+            <div class="sw"><i style="background:#B08A5A"></i><b>#B08A5A</b><span>Bronze · รอง</span></div>
+            <div class="sw"><i style="background:#3A302A"></i><b>#3A302A</b><span>Rule · เส้น</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Display</dt><dd>Cormorant Garamond + Noto Serif Thai 300</dd></div>
+            <div><dt>Body</dt><dd>IBM Plex Sans Thai 300-400</dd></div>
+            <div><dt>สเกล</dt><dd>1.333 · ฐาน 16px · เว้นตัวอักษรเฉพาะ Latin</dd></div>
+            <div><dt>รูปทรง</dt><dd>radius 0 · hairline 1px · ไม่ใช้เงา</dd></div>
+          </dl>
+          <p class="sample-cap">หน้าจอเดียวกัน · ทิศทาง 06</p>
+          <div class="sample-slot"></div>
+          <div class="dos">
+            <div><h4 class="good">ควรทำ</h4><ul><li>ตัวพิมพ์ใหญ่เว้นระยะเฉพาะข้อความ Latin</li><li>เส้น hairline และพื้นที่ว่างรอบภาพ</li><li>ปล่อยภาพเต็มขอบโดยไม่ใส่กรอบ</li></ul></div>
+            <div><h4 class="bad">เลี่ยง</h4><ul><li>ใช้ทองเป็นพื้นปุ่มขนาดใหญ่</li><li>เงานุ่มและ gradient ทอง</li><li>ใส่หลายสีในหน้าเดียว</li></ul></div>
+          </div>
+          <details class="tok">
+            <summary>โทเคน CSS · Quiet Luxury</summary>
+            <div class="tok-body"><button class="copy-btn" data-copy-el="tok-06">คัดลอก</button><pre id="tok-06">[data-theme="luxury"]{
+  --t-bg:#16110E;      --t-surface:#1E1815;
+  --t-ink:#F0E8DC;     --t-ink2:#D6CABA;
+  --t-muted:#A2947F;   --t-line:#3A302A;
+  --t-accent:#C9A54F;  --t-accent2:#B08A5A;
+  --t-on:#17120F;
+  --t-radius:0px;      --t-bw:1px;
+  --t-shadow:none;
+  --t-display:"Cormorant Garamond","Noto Serif Thai",Georgia,serif;
+  --t-body:"IBM Plex Sans Thai","Cormorant Garamond",sans-serif;
+  --t-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:400;          --t-track:.02em;
+}</pre></div>
+          </details>
+        </article>
+
+        <article class="dir" data-dir="ma" id="dir-07">
+          <header class="dir-head">
+            <span class="dir-num">07</span>
+            <div>
+              <h3 class="dir-name">Ma <span>ความว่าง</span></h3>
+              <p class="dir-mood">สงบ · ตั้งใจ · ไม่เร่ง</p>
+            </div>
+            <div class="dir-tags"><span class="tag">Portfolio</span><span class="tag">สินค้าน้อยชิ้น</span><span class="tag">สมาธิ</span></div>
+          </header>
+          <p class="dir-desc">เว้นที่ว่างให้มากจนดูกล้า ใช้เส้นบางและสีเดียว ที่เหลือคือสิ่งที่ตั้งใจให้เห็น ทิศนี้เหมาะกับงานที่มีของน้อยแต่ต้องการให้จำ</p>
+          <div class="dir-meta">
+            <div><h4>เหมาะกับ</h4><p>พอร์ตโฟลิโอ สตูดิโอ แบรนด์สินค้าน้อยชิ้น หรือบริการที่ขายความตั้งใจ</p></div>
+            <div><h4>จุดแข็ง</h4><p>สงบและตั้งใจ ต่างจากตลาดที่ทุกคนพยายามใส่ของให้ครบ</p></div>
+            <div><h4>ระวัง</h4><p>ถ้าเติมของเพิ่มจะพังทันที ต้องกล้าเว้นจริงและตัดให้เหลือน้อยที่สุด</p></div>
+          </div>
+          <div class="pal">
+            <div class="sw"><i style="background:#FBFAF6"></i><b>#FBFAF6</b><span>Rice · พื้น</span></div>
+            <div class="sw"><i style="background:#1B1A17"></i><b>#1B1A17</b><span>Sumi · ตัวอักษร</span></div>
+            <div class="sw"><i style="background:#B03A2E"></i><b>#B03A2E</b><span>Vermilion · เน้น</span></div>
+            <div class="sw"><i style="background:#2E4A3F"></i><b>#2E4A3F</b><span>Pine · รอง</span></div>
+            <div class="sw"><i style="background:#6F6A5F"></i><b>#6F6A5F</b><span>Muted · ข้อความรอง</span></div>
+            <div class="sw"><i style="background:#DDD8CC"></i><b>#DDD8CC</b><span>Rule · เส้น</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Display</dt><dd>Instrument Serif + Noto Serif Thai 400</dd></div>
+            <div><dt>Body</dt><dd>Noto Sans Thai 300-400</dd></div>
+            <div><dt>สเกล</dt><dd>1.25 · ฐาน 16px · line-height 1.8</dd></div>
+            <div><dt>รูปทรง</dt><dd>radius 0-1px · hairline 1px · ไม่ใช้เงา</dd></div>
+          </dl>
+          <p class="sample-cap">หน้าจอเดียวกัน · ทิศทาง 07</p>
+          <div class="sample-slot"></div>
+          <div class="dos">
+            <div><h4 class="good">ควรทำ</h4><ul><li>เว้นขอบบนอย่างน้อย 120px</li><li>หนึ่งหน้าหนึ่งความคิด</li><li>ใช้เส้นตั้งเดียวเป็นตัวแบ่งคอลัมน์</li></ul></div>
+            <div><h4 class="bad">เลี่ยง</h4><ul><li>ใส่การ์ดทุกบล็อก</li><li>ปุ่มหลายรูปแบบในหน้าเดียว</li><li>ใช้สีเกินสองสี</li></ul></div>
+          </div>
+          <details class="tok">
+            <summary>โทเคน CSS · Ma</summary>
+            <div class="tok-body"><button class="copy-btn" data-copy-el="tok-07">คัดลอก</button><pre id="tok-07">[data-theme="ma"]{
+  --t-bg:#FBFAF6;      --t-surface:#FBFAF6;
+  --t-ink:#1B1A17;     --t-ink2:#47443D;
+  --t-muted:#6F6A5F;   --t-line:#DDD8CC;
+  --t-accent:#B03A2E;  --t-accent2:#2E4A3F;
+  --t-on:#FFFFFF;
+  --t-radius:1px;      --t-bw:1px;
+  --t-shadow:none;
+  --t-display:"Instrument Serif","Noto Serif Thai",Georgia,serif;
+  --t-body:"Noto Sans Thai","IBM Plex Sans Thai",system-ui,sans-serif;
+  --t-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:400;          --t-track:0em;
+}</pre></div>
+          </details>
+        </article>
+
+        <article class="dir" data-dir="ops" id="dir-08">
+          <header class="dir-head">
+            <span class="dir-num">08</span>
+            <div>
+              <h3 class="dir-name">Ops Console <span>ศูนย์ควบคุม</span></h3>
+              <p class="dir-mood">ทำงานจริง · ชัด · ไม่มีน้ำ</p>
+            </div>
+            <div class="dir-tags"><span class="tag">Admin</span><span class="tag">Back office</span><span class="tag">Dashboard</span></div>
+          </header>
+          <p class="dir-desc">ข้อมูลหนาแน่นแต่เป็นระเบียบ ตัวเลขเรียงตรงกัน และสถานะบอกด้วยสีเพียงจุดเดียว ทิศนี้ทำให้คนทำงานเร็วขึ้น ไม่ได้ทำให้หน้าดูสวยขึ้น</p>
+          <div class="dir-meta">
+            <div><h4>เหมาะกับ</h4><p>ระบบหลังบ้าน แดชบอร์ดปฏิบัติการ และเครื่องมือที่ทีมใช้ทั้งวัน</p></div>
+            <div><h4>จุดแข็ง</h4><p>ทำงานจริง หนาแน่นแต่ชัด และลดจำนวนครั้งที่ต้องคลิก</p></div>
+            <div><h4>ระวัง</h4><p>เสี่ยงกลายเป็นแดชบอร์ดเทมเพลตถ้าใส่ KPI แปดใบเท่ากันโดยไม่จัดลำดับ</p></div>
+          </div>
+          <div class="pal">
+            <div class="sw"><i style="background:#F4F6F8"></i><b>#F4F6F8</b><span>Fog · พื้น</span></div>
+            <div class="sw"><i style="background:#FFFFFF"></i><b>#FFFFFF</b><span>White · พื้นการ์ด</span></div>
+            <div class="sw"><i style="background:#101828"></i><b>#101828</b><span>Ink · ตัวอักษร</span></div>
+            <div class="sw"><i style="background:#0E5A6B"></i><b>#0E5A6B</b><span>Teal · เน้น</span></div>
+            <div class="sw"><i style="background:#B54708"></i><b>#B54708</b><span>Amber · เตือน</span></div>
+            <div class="sw"><i style="background:#D0D5DD"></i><b>#D0D5DD</b><span>Line · เส้น</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Display</dt><dd>IBM Plex Sans Thai 600 ไม่มีฟอนต์ตกแต่ง</dd></div>
+            <div><dt>Body</dt><dd>IBM Plex Sans Thai 400 · mono สำหรับตัวเลข</dd></div>
+            <div><dt>สเกล</dt><dd>ฐาน 13px · line-height 1.5 · หนาแน่น</dd></div>
+            <div><dt>รูปทรง</dt><dd>radius 6px · เส้น 1px · เงาบางมาก</dd></div>
+          </dl>
+          <p class="sample-cap">หน้าจอเดียวกัน · ทิศทาง 08</p>
+          <div class="sample-slot"></div>
+          <div class="dos">
+            <div><h4 class="good">ควรทำ</h4><ul><li>KPI สี่ตัวพอ แล้วให้กราฟหรือตารางเป็นพระเอก</li><li>ทำให้หัวตาราง sticky เมื่อเลื่อน</li><li>สถานะเป็นชิปที่มีทั้งสีและข้อความ</li></ul></div>
+            <div><h4 class="bad">เลี่ยง</h4><ul><li>การ์ด KPI แปดใบขนาดเท่ากัน</li><li>กราฟสีรุ้งที่ไม่มีลำดับความสำคัญ</li><li>ซ่อน filter ไว้ในเมนูตั้งค่า</li></ul></div>
+          </div>
+          <details class="tok">
+            <summary>โทเคน CSS · Ops Console</summary>
+            <div class="tok-body"><button class="copy-btn" data-copy-el="tok-08">คัดลอก</button><pre id="tok-08">[data-theme="ops"]{
+  --t-bg:#F4F6F8;      --t-surface:#FFFFFF;
+  --t-ink:#101828;     --t-ink2:#344054;
+  --t-muted:#667085;   --t-line:#D0D5DD;
+  --t-accent:#0E5A6B;  --t-accent2:#B54708;
+  --t-on:#FFFFFF;
+  --t-radius:6px;      --t-bw:1px;
+  --t-shadow:0 1px 2px rgba(16,24,40,.06);
+  --t-display:"IBM Plex Sans Thai","IBM Plex Sans",sans-serif;
+  --t-body:"IBM Plex Sans Thai","IBM Plex Sans",sans-serif;
+  --t-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-dw:600;          --t-track:-.01em;
+}</pre></div>
+          </details>
+        </article>
+
+        <template id="screen-tpl">
+          <div class="sample">
+            <div class="sample-in">
+              <div class="s-nav">
+                <span class="s-brand">คิวดี</span>
+                <nav><span>ภาพรวม</span><span>คิววันนี้</span><span>คนไข้</span><span>ตั้งค่า</span></nav>
+                <span class="s-btn">เปิดรับคิว</span>
+              </div>
+              <div class="s-hero">
+                <div>
+                  <p class="s-eyebrow">คลินิกเวชกรรมบ้านสวน · 2 ธ.ค.</p>
+                  <h4 class="s-title">คิววันนี้เหลือ 12 คน<br>ไม่ต้องยืนรอที่เคาน์เตอร์</h4>
+                  <p class="s-lede">เรียกคิวผ่านมือถือ แจ้งเวลารอตามจริง และเลื่อนนัดได้เองโดยไม่ต้องโทรหาเคาน์เตอร์</p>
+                  <div class="s-actions"><span class="s-btn s-btn--p">เปิดคิววันนี้</span><span class="s-btn">ดูรายงาน</span></div>
+                </div>
+                <aside class="s-aside">
+                  <p>“เมื่อวานคนไข้รอเฉลี่ย 8 นาที ลดจาก 26 นาทีเมื่อเดือนก่อน”</p>
+                  <p class="s-hint">ที่มา: รายงานคิวรายวัน</p>
+                </aside>
+              </div>
+              <div class="s-stats">
+                <div class="s-stat"><b>8 นาที</b><span>เวลารอเฉลี่ย</span></div>
+                <div class="s-stat"><b>3%</b><span>มาไม่ตรงนัด</span></div>
+                <div class="s-stat"><b>4.8</b><span>คะแนนความพอใจ</span></div>
+              </div>
+              <div class="s-lower">
+                <div>
+                  <div class="s-field"><label>เบอร์มือถือคนไข้</label><input class="s-input" value="081-234-5678"><span class="s-hint">ใช้แจ้งเตือนก่อนถึงคิว 15 นาที</span></div>
+                  <span class="s-btn s-btn--p">บันทึกนัด</span>
+                </div>
+                <div>
+                  <table class="s-table">
+                    <thead><tr><th>คิว</th><th>ชื่อ</th><th>เวลา</th><th>สถานะ</th></tr></thead>
+                    <tbody>
+                      <tr><td>A12</td><td>กันยา</td><td>09:10</td><td><span class="s-chip">รออยู่</span></td></tr>
+                      <tr><td>A13</td><td>ปวีณา</td><td>09:25</td><td><span class="s-chip">กำลังตรวจ</span></td></tr>
+                      <tr><td>A14</td><td>สมชาย</td><td>09:40</td><td><span class="s-chip">ยืนยันแล้ว</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </section>
+    <section id="components">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">บทที่ 03</p>
+          <h2>คลังคอมโพเนนต์</h2>
+          <p class="lede">ทุกอย่างข้างล่างเป็น HTML จริง ไม่ใช่ภาพ เลือกธีมแล้วดูว่าองค์ประกอบเดียวกันเปลี่ยนบุคลิกอย่างไร โดยไม่ต้องแก้โครงสร้าง</p>
+        </div>
+
+        <div class="theme-bar">
+          <span class="lab">สลับธีม</span>
+          <div class="theme-chips" role="group" aria-label="เลือกธีมของคลังคอมโพเนนต์">
+            <button class="theme-chip" data-set-theme="editorial" aria-pressed="true">01 Editorial</button>
+            <button class="theme-chip" data-set-theme="swiss" aria-pressed="false">02 Swiss</button>
+            <button class="theme-chip" data-set-theme="brutalist" aria-pressed="false">03 Hard Edge</button>
+            <button class="theme-chip" data-set-theme="terminal" aria-pressed="false">04 Terminal</button>
+            <button class="theme-chip" data-set-theme="nordic" aria-pressed="false">05 Nordic</button>
+            <button class="theme-chip" data-set-theme="luxury" aria-pressed="false">06 Luxury</button>
+            <button class="theme-chip" data-set-theme="ma" aria-pressed="false">07 Ma</button>
+            <button class="theme-chip" data-set-theme="ops" aria-pressed="false">08 Ops</button>
+          </div>
+        </div>
+
+        <div class="gallery" id="gallery" data-theme="editorial">
+          <div class="g-bar">
+            <span class="g-title" id="gThemeName">Editorial Ink</span>
+            <span class="g-meta">ตัวแปรชุดเดียว · 8 ธีม</span>
+          </div>
+
+          <div class="g-sec">
+            <p class="g-label">ปุ่ม · Buttons</p>
+            <div class="c-row">
+              <button class="c-btn c-btn--p">บันทึกนัด</button>
+              <button class="c-btn">ยกเลิก</button>
+              <button class="c-btn c-btn--ghost">ดูรายละเอียด</button>
+              <button class="c-btn c-btn--danger">ลบนัด</button>
+              <button class="c-btn" disabled>ปิดใช้งาน</button>
+            </div>
+            <div class="c-row" style="margin-top:10px">
+              <button class="c-btn c-btn--p c-btn--sm">ขนาดเล็ก</button>
+              <button class="c-btn c-btn--p">ขนาดกลาง</button>
+              <button class="c-btn c-btn--p c-btn--lg">ขนาดใหญ่</button>
+              <button class="c-btn c-btn--p is-loading">กำลังบันทึก</button>
+            </div>
+          </div>
+
+          <div class="g-sec">
+            <p class="g-label">ฟิลด์กรอกข้อมูล · Fields</p>
+            <div class="c-grid">
+              <div class="c-field">
+                <label for="f1">ชื่อคนไข้</label>
+                <input class="c-input" id="f1" value="กันยา ศรีสมบูรณ์">
+                <span class="c-hint">ชื่อตามบัตรประชาชน</span>
+              </div>
+              <div class="c-field">
+                <label for="f2">เบอร์มือถือ</label>
+                <input class="c-input" id="f2" value="081-23" aria-invalid="true">
+                <span class="c-err">ต้องมี 10 หลัก เช่น 081-234-5678</span>
+              </div>
+              <div class="c-field">
+                <label for="f3">เลขบัตรประชาชน</label>
+                <input class="c-input" id="f3" value="1 2345 67890 12 3" disabled>
+                <span class="c-hint">แก้ไขไม่ได้หลังยืนยันแล้ว</span>
+              </div>
+              <div class="c-field">
+                <label for="f4">ช่องทางแจ้งเตือน</label>
+                <select class="c-input" id="f4"><option>SMS</option><option>อีเมล</option><option>LINE</option></select>
+                <span class="c-hint">เลือกได้หนึ่งช่องทาง</span>
+              </div>
+              <div class="c-field">
+                <label for="f5">หมายเหตุ</label>
+                <textarea class="c-input" id="f5" rows="2">แพ้ยาเพนิซิลลิน</textarea>
+              </div>
+              <div class="c-field">
+                <label for="f6">ค้นหา</label>
+                <input class="c-input" id="f6" placeholder="ค้นหาชื่อ เบอร์ หรือเลขคิว">
+                <span class="c-hint">กด / เพื่อโฟกัสช่องนี้</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="g-sec">
+            <p class="g-label">ตัวเลือก · Choices</p>
+            <div class="c-row" style="margin-bottom:9px">
+              <label class="c-check"><input type="checkbox" checked> ส่ง SMS ยืนยันนัด</label>
+              <label class="c-check"><input type="checkbox"> ส่งอีเมล</label>
+              <label class="c-check"><input type="checkbox" disabled> ส่ง LINE (ยังไม่เชื่อม)</label>
+            </div>
+            <div class="c-row" style="margin-bottom:11px">
+              <label class="c-check"><input type="radio" name="ptype" checked> ผู้ป่วยใหม่</label>
+              <label class="c-check"><input type="radio" name="ptype"> ผู้ป่วยเดิม</label>
+            </div>
+            <label class="c-switch"><input type="checkbox" checked><span>เปิดรับคิวออนไลน์</span></label>
+          </div>
+
+          <div class="g-sec">
+            <p class="g-label">แท็บ เส้นทาง หน้า · Tabs &amp; Navigation</p>
+            <div class="c-tabs">
+              <span class="c-tab on">วันนี้</span><span class="c-tab">สัปดาห์นี้</span><span class="c-tab">ทั้งหมด</span>
+            </div>
+            <p class="c-crumb">คลินิก / คิว / <b>วันนี้</b></p>
+            <div class="c-pager"><span>1</span><span class="on">2</span><span>3</span><span>...</span><span>12</span></div>
+          </div>
+
+          <div class="g-sec">
+            <p class="g-label">ป้ายสถานะ · Badges</p>
+            <div class="c-row">
+              <span class="c-badge c-badge--ok">ยืนยันแล้ว</span>
+              <span class="c-badge c-badge--warn">รอตรวจ</span>
+              <span class="c-badge c-badge--danger">ยกเลิก</span>
+              <span class="c-badge c-badge--info">ใหม่</span>
+              <span class="c-badge c-badge--neutral">ร่าง</span>
+            </div>
+          </div>
+
+          <div class="g-sec">
+            <p class="g-label">ตารางข้อมูล · Table</p>
+            <div class="c-table-wrap">
+            <table class="c-table">
+              <thead><tr><th>คิว</th><th>คนไข้</th><th>เวลา</th><th>สถานะ</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>A12</td><td>กันยา ศรีสมบูรณ์</td><td>09:10</td><td><span class="c-badge c-badge--warn">รออยู่</span></td><td><button class="c-btn c-btn--ghost c-btn--sm">เรียกคิว</button></td></tr>
+                <tr><td>A13</td><td>ปวีณา ใจดี</td><td>09:25</td><td><span class="c-badge c-badge--info">กำลังตรวจ</span></td><td><button class="c-btn c-btn--ghost c-btn--sm">ดู</button></td></tr>
+                <tr><td>A14</td><td>สมชาย ตั้งใจ</td><td>09:40</td><td><span class="c-badge c-badge--ok">ยืนยันแล้ว</span></td><td><button class="c-btn c-btn--ghost c-btn--sm">ดู</button></td></tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+
+          <div class="g-sec">
+            <p class="g-label">ตัวเลขสรุป · KPI</p>
+            <div class="c-kpis">
+              <div class="c-kpi"><span>เวลารอเฉลี่ย</span><b>8 นาที</b><em>+12% ดีขึ้น</em></div>
+              <div class="c-kpi"><span>คิววันนี้</span><b>12</b><em>เหลือ 4 คิว</em></div>
+              <div class="c-kpi"><span>มาไม่ตรงนัด</span><b>3%</b><em>ต่ำกว่าเป้า 5%</em></div>
+            </div>
+            <div style="margin-top:12px">
+              <div class="c-prog"><i></i></div>
+              <p class="c-hint" style="margin:5px 0 0">ใช้แล้ว 62% ของโควตาวันนี้</p>
+            </div>
+          </div>
+
+          <div class="g-sec">
+            <p class="g-label">แจ้งเตือน · Alerts</p>
+            <div class="c-alert"><div><b>บันทึกข้อมูลแล้ว</b><p>ส่ง SMS ยืนยันถึงคนไข้เรียบร้อย</p></div></div>
+            <div class="c-alert c-alert--warn"><div><b>ใกล้เต็มแล้ว</b><p>เหลืออีก 2 คิวจากโควตา 20 คิววันนี้</p></div></div>
+            <div class="c-alert c-alert--danger"><div><b>เชื่อมต่อไม่ได้</b><p>ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง ข้อมูลที่กรอกยังอยู่</p></div></div>
+            <div class="c-toast"><b>บันทึกนัดแล้ว</b><span>ส่ง SMS ถึงกันยาแล้ว</span></div>
+          </div>
+
+          <div class="g-sec">
+            <p class="g-label">โมดัลยืนยัน · Modal</p>
+            <div class="c-modal" role="group" aria-label="ตัวอย่างโมดัลยืนยัน">
+              <h5>ลบนัดของกันยา?</h5>
+              <p>นัดวันที่ 12 มี.ค. เวลา 09:10 จะถูกยกเลิก และคนไข้จะได้รับ SMS แจ้งโดยอัตโนมัติ</p>
+              <div class="c-modal-actions">
+                <button class="c-btn c-btn--sm">เก็บไว้</button>
+                <button class="c-btn c-btn--danger c-btn--sm">ลบนัด</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="g-sec">
+            <p class="g-label">สถานะว่างและโครงโหลด · Empty &amp; Skeleton</p>
+            <div class="c-grid">
+              <div class="c-empty">
+                <span class="ico">0</span>
+                <b>ยังไม่มีคิววันนี้</b>
+                <p>เมื่อมีคนไข้จองคิว รายชื่อจะขึ้นที่นี่</p>
+                <button class="c-btn c-btn--p c-btn--sm">เปิดรับคิว</button>
+              </div>
+              <div>
+                <div class="c-skel" style="width:45%"></div>
+                <div class="c-skel"></div>
+                <div class="c-skel w80"></div>
+                <div class="c-skel w60"></div>
+                <p class="c-hint" style="margin-top:8px">ใช้เมื่อรอข้อมูลเกิน 300ms ไม่ใช่ทุกครั้งที่โหลด</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="g-sec">
+            <p class="g-label">ขั้นตอน · Stepper</p>
+            <div class="c-steps">
+              <span class="c-step"><i>1</i>เลือกบริการ</span>
+              <span class="c-step on"><i>2</i>เลือกเวลา</span>
+              <span class="c-step"><i>3</i>ยืนยัน</span>
+            </div>
+          </div>
+
+          <div class="g-sec">
+            <p class="g-label">ช่องค้นหาคำสั่ง · Command</p>
+            <div class="c-cmd">
+              <input value="คิว" aria-label="ค้นหาคำสั่ง">
+              <ul>
+                <li class="on">เปิดคิววันนี้ <kbd>Enter</kbd></li>
+                <li>ค้นหาคนไข้ <kbd>/</kbd></li>
+                <li>พิมพ์ใบเสร็จ <kbd>P</kbd></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p class="small" style="margin-top:12px">ทุกองค์ประกอบใช้ตัวแปร <code>--t-*</code> ชุดเดียวกับตัวอย่างในบทที่ 02 ถ้าธีมหนึ่งดูไม่เข้ากับปุ่ม ให้แก้ที่โทเคน ไม่ใช่แก้ปุ่มทีละอัน</p>
+      </div>
+    </section>
+    <section id="type">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">บทที่ 04</p>
+          <h2>อักษรไทยและจังหวะการพิมพ์</h2>
+          <p class="lede">งานไทยที่ดูแพงหรือดูถูก ตัดสินกันที่การเว้นบรรทัดและการจับคู่ฟอนต์มากกว่าสี</p>
+        </div>
+
+        <div class="specimen">
+          <span class="sp-k">Display · 48 / 1.15</span>
+          <p class="sp-display">คิวที่ลูกค้าไม่ต้องรอ</p>
+          <span class="sp-k">Heading · 26 / 1.4</span>
+          <p class="sp-h2">ตั้งค่าคลินิกในไม่กี่นาที</p>
+          <span class="sp-k">Body · 16 / 1.8</span>
+          <p class="sp-body">คนไข้เห็นเวลารอตามจริงจากมือถือ และเลื่อนนัดได้เองโดยไม่ต้องโทรหาเคาน์เตอร์ ตัวอย่างนี้มีตัวเลข 12 คิว เวลา 09:10 และคำอังกฤษปนอยู่เพื่อทดสอบการตัดบรรทัด</p>
+          <span class="sp-k">Caption · 13 / 1.6</span>
+          <p class="sp-small">ที่มา: รายงานคิวรายเดือน พ.ย. 2026 · ข้อมูลตัวอย่าง</p>
+          <div class="sp-meta"><span>Fraunces 600</span><span>IBM Plex Sans Thai 400</span><span>line-height 1.8</span><span>ความยาวบรรทัด 64ch</span></div>
+        </div>
+
+        <h3>สเกลที่ใช้ได้ทุกทิศทาง</h3>
+        <p class="small" style="max-width:66ch">สเกลเดียวใช้ได้ทั้งแปดทิศทาง ต่างกันที่น้ำหนักและ line-height ไม่ใช่จำนวนขนาด</p>
+        <table class="doc-table">
+          <thead><tr><th>โทเคน</th><th>ขนาด / line-height</th><th>น้ำหนัก</th><th>ใช้กับ</th></tr></thead>
+          <tbody>
+            <tr><td>--fs-12</td><td>12 / 1.5</td><td>500</td><td>label, meta, ข้อความ mono</td></tr>
+            <tr><td>--fs-13</td><td>13 / 1.6</td><td>400</td><td>ตาราง, caption, ปุ่มเล็ก</td></tr>
+            <tr><td>--fs-14</td><td>14 / 1.6</td><td>400-500</td><td>UI ขนาดเล็ก, ข้อความรอง</td></tr>
+            <tr><td>--fs-16</td><td>16 / 1.75</td><td>400</td><td>เนื้อหาหลัก</td></tr>
+            <tr><td>--fs-18</td><td>18 / 1.7</td><td>400</td><td>lead paragraph</td></tr>
+            <tr><td>--fs-20</td><td>20 / 1.5</td><td>600</td><td>หัวข้อย่อย h4</td></tr>
+            <tr><td>--fs-24</td><td>24 / 1.4</td><td>600</td><td>หัวข้อ h3</td></tr>
+            <tr><td>--fs-30</td><td>30 / 1.3</td><td>600</td><td>หัวข้อ h2</td></tr>
+            <tr><td>--fs-38</td><td>38 / 1.2</td><td>600</td><td>h1 บนมือถือ</td></tr>
+            <tr><td>--fs-48</td><td>48 / 1.15</td><td>600</td><td>display, hero</td></tr>
+            <tr><td>--fs-60</td><td>60 / 1.1</td><td>600</td><td>hero จอใหญ่เท่านั้น</td></tr>
+          </tbody>
+        </table>
+
+        <div class="grid-2">
+          <div>
+            <h3>ควรทำกับภาษาไทย</h3>
+            <ul class="tick-list">
+              <li>ตั้ง line-height 1.6-1.8 สำหรับเนื้อหา เพราะไทยมีสระบนและล่าง</li>
+              <li>จำกัดความยาวบรรทัด 45-70 ตัวอักษร หรือประมาณ 40-60 สำหรับไทย</li>
+              <li>ใช้สามน้ำหนักต่อโปรเจกต์: 400, 500-600 และ 700</li>
+              <li>ใช้เลขอารบิกในข้อมูลและราคา เลขไทยเก็บไว้สำหรับงานพิธี</li>
+              <li>ตั้ง <code>text-wrap: balance</code> ที่หัวข้อ และ <code>pretty</code> ที่ย่อหน้าเมื่อเบราว์เซอร์รองรับ</li>
+              <li>ตรวจการตัดคำที่ความกว้าง 320px ก่อนส่งงาน</li>
+              <li>โหลดเฉพาะน้ำหนักที่ใช้จริง เพื่อไม่ให้หน้าหนืด</li>
+            </ul>
+          </div>
+          <div>
+            <h3>เลี่ยงกับภาษาไทย</h3>
+            <ul class="cross-list">
+              <li>ทำตัวพิมพ์ใหญ่หรือเว้นระยะตัวอักษรกับคำไทย</li>
+              <li>ใช้ตัวเอียงปลอม เพราะสระจะบิดและอ่านยาก</li>
+              <li>ใช้ <code>word-break: break-all</code> กับย่อหน้าไทย</li>
+              <li>ใช้ฟอนต์ display กับเนื้อหายาวเกินสองบรรทัด</li>
+              <li>จัดข้อความกลางเกินสามบรรทัด</li>
+              <li>ตั้งเนื้อหาต่ำกว่า 14px บนจอมือถือ</li>
+              <li>ใช้น้ำหนัก 800 ทั้งหน้าเพื่อให้ดูเด่น</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>คู่ฟอนต์ประจำแปดทิศทาง</h3>
+        <p class="small" style="max-width:70ch">ลำดับใน CSS ให้ใส่ฟอนต์ Latin ก่อน แล้วจึงฟอนต์ไทย เพื่อให้ตัวอักษรไทยไหลไปใช้ฟอนต์ที่รองรับไทยโดยอัตโนมัติ</p>
+        <table class="doc-table">
+          <thead><tr><th>ทิศทาง</th><th>Display</th><th>Body</th><th>หมายเหตุ</th></tr></thead>
+          <tbody>
+            <tr><td>01 Editorial</td><td>Fraunces 600 + Noto Serif Thai</td><td>IBM Plex Sans Thai 300-600</td><td>จับคู่ serif กับ sans แบบงานสิ่งพิมพ์</td></tr>
+            <tr><td>02 Swiss</td><td>Archivo 700</td><td>IBM Plex Sans Thai 400-600</td><td>ไม่ต้องมี display แยก ใช้ความหนาและกริดนำ</td></tr>
+            <tr><td>03 Hard Edge</td><td>Archivo Black + Kanit 800</td><td>IBM Plex Sans Thai 500-600</td><td>ไทยต้องใช้ Kanit ไม่ใช้ faux bold</td></tr>
+            <tr><td>04 Terminal</td><td>IBM Plex Sans Thai 600</td><td>IBM Plex Sans Thai 400 + JetBrains Mono</td><td>mono เฉพาะ label ตัวเลข และ path</td></tr>
+            <tr><td>05 Nordic</td><td>Fraunces 500 + Noto Serif Thai</td><td>Inter + IBM Plex Sans Thai</td><td>Inter สำหรับ Latin ไทยใช้ Plex</td></tr>
+            <tr><td>06 Luxury</td><td>Cormorant Garamond 300 + Noto Serif Thai</td><td>IBM Plex Sans Thai 300</td><td>บางเกินไปบนจอเล็ก ให้เพิ่มเป็น 400</td></tr>
+            <tr><td>07 Ma</td><td>Instrument Serif + Noto Serif Thai</td><td>Noto Sans Thai 300</td><td>line-height สูงเป็นพิเศษ 1.8</td></tr>
+            <tr><td>08 Ops</td><td>IBM Plex Sans Thai 600</td><td>IBM Plex Sans Thai 400 + IBM Plex Mono</td><td>mono ช่วยให้ตัวเลขเรียงตรงกัน</td></tr>
+          </tbody>
+        </table>
+        <div class="note">ฟอนต์ในหน้านี้โหลดจาก Google Fonts ถ้าเปิดแบบออฟไลน์จะ fallback เป็น Leelawadee UI หรือ Tahoma ซึ่งยังอ่านได้ แต่หน้าตาจะต่างจากตัวอย่าง</div>
+      </div>
+    </section>
+
+    <section id="layouts">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">บทที่ 05</p>
+          <h2>โครงหน้าสำเร็จรูป</h2>
+          <p class="lede">เลือกโครงก่อนใส่สี โครงที่ดีจะยังอ่านรู้เรื่องแม้ถอดสีออกทั้งหมด</p>
+        </div>
+
+        <div class="wires">
+          <div class="wire-card">
+            <h4>Landing</h4>
+            <p class="w-note">กริด 12 คอลัมน์ hero 7/5 หลักฐานใต้ปุ่ม และ CTA เดียว</p>
+            <div class="wire">
+              <div class="wf wf-nav">nav · โลโก้ + 4 ลิงก์ + ปุ่มเดียว</div>
+              <div class="wf-row wf-7-5">
+                <div class="wf dark wf-tall">hero 7 · headline + คำอธิบาย + CTA</div>
+                <div class="wf wf-tall">proof 5 · ตัวเลขหรือโลโก้ลูกค้า</div>
+              </div>
+              <div class="wf-row wf-3">
+                <div class="wf">ฟีเจอร์ 1</div><div class="wf">ฟีเจอร์ 2</div><div class="wf">ฟีเจอร์ 3</div>
+              </div>
+              <div class="wf-row wf-8-4">
+                <div class="wf">Use case · กว้าง</div><div class="wf accent">CTA</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wire-card">
+            <h4>Dashboard</h4>
+            <p class="w-note">nav 240px topbar 56px KPI สี่ตัว กราฟพระเอกหนึ่ง และตาราง</p>
+            <div class="wire">
+              <div class="wf wf-nav">topbar · ชื่อหน้า + filter + ผู้ใช้</div>
+              <div class="wf-row wf-3-9" style="grid-template-columns:52px 1fr">
+                <div class="wf">nav</div>
+                <div style="display:grid;gap:5px">
+                  <div class="wf-row wf-4"><div class="wf">KPI</div><div class="wf">KPI</div><div class="wf">KPI</div><div class="wf">KPI</div></div>
+                  <div class="wf-row wf-8-4"><div class="wf dark" style="min-height:46px">กราฟหลัก</div><div class="wf" style="min-height:46px">สรุป</div></div>
+                  <div class="wf" style="min-height:34px">ตาราง · sticky header</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wire-card">
+            <h4>List / Table</h4>
+            <p class="w-note">filter ติดบน เลือกหลายรายการได้ และมี empty state ที่บอกทางออก</p>
+            <div class="wire">
+              <div class="wf wf-nav">หัวหน้า + ปุ่มสร้างใหม่</div>
+              <div class="wf-row wf-4"><div class="wf">ค้นหา</div><div class="wf">สถานะ</div><div class="wf">ช่วงเวลา</div><div class="wf accent">ใช้ filter</div></div>
+              <div class="wf-row" style="grid-template-columns:18px 1fr 70px 60px"><div class="wf">[ ]</div><div class="wf">แถวข้อมูล</div><div class="wf">สถานะ</div><div class="wf">จัดการ</div></div>
+              <div class="wf-row" style="grid-template-columns:18px 1fr 70px 60px"><div class="wf">[ ]</div><div class="wf">แถวข้อมูล</div><div class="wf">สถานะ</div><div class="wf">จัดการ</div></div>
+              <div class="wf" style="min-height:30px">pagination</div>
+            </div>
+          </div>
+
+          <div class="wire-card">
+            <h4>Detail</h4>
+            <p class="w-note">เนื้อหา 8 คอลัมน์ แถบจัดการ 4 คอลัมน์ติดขวา และ breadcrumb</p>
+            <div class="wire">
+              <div class="wf wf-nav">breadcrumb · กลับ</div>
+              <div class="wf-row wf-8-4">
+                <div style="display:grid;gap:5px">
+                  <div class="wf dark wf-tall">หัวเรื่อง + สถานะ + เนื้อหา</div>
+                  <div class="wf">แท็บข้อมูล</div>
+                  <div class="wf">ตารางย่อย</div>
+                </div>
+                <div style="display:grid;gap:5px">
+                  <div class="wf accent">ปุ่มหลัก</div>
+                  <div class="wf">ข้อมูลสรุป</div>
+                  <div class="wf">ประวัติ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wire-card">
+            <h4>Settings</h4>
+            <p class="w-note">แท็บตั้งซ้าย ฟอร์มขวา บันทึกติดล่าง และแยกส่วนที่อันตราย</p>
+            <div class="wire">
+              <div class="wf wf-nav">หน้าตั้งค่า</div>
+              <div class="wf-row wf-3-9">
+                <div style="display:grid;gap:5px"><div class="wf accent">ทั่วไป</div><div class="wf">ทีม</div><div class="wf">แจ้งเตือน</div><div class="wf">อันตราย</div></div>
+                <div style="display:grid;gap:5px">
+                  <div class="wf">ชื่อองค์กร</div>
+                  <div class="wf">เวลาเปิดทำการ</div>
+                  <div class="wf">ช่องทางติดต่อ</div>
+                  <div class="wf" style="min-height:28px">บันทึกการเปลี่ยนแปลง</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wire-card">
+            <h4>Auth</h4>
+            <p class="w-note">แบรนด์ 5 ฟอร์ม 7 ไม่ต้องมี hero และมีทางกลับที่ชัด</p>
+            <div class="wire">
+              <div class="wf-row wf-5-7">
+                <div class="wf dark wf-tall">แบรนด์ + ประโยคเดียว + หลักฐาน</div>
+                <div style="display:grid;gap:5px;align-content:center;padding:6px">
+                  <div class="wf">อีเมล</div>
+                  <div class="wf">รหัสผ่าน</div>
+                  <div class="wf accent">เข้าสู่ระบบ</div>
+                  <div class="wf" style="min-height:16px">ลืมรหัสผ่าน</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wire-card">
+            <h4>Onboarding</h4>
+            <p class="w-note">สามขั้น หนึ่งหน้าหนึ่งการตัดสินใจ และข้ามได้โดยไม่รู้สึกผิด</p>
+            <div class="wire">
+              <div class="wf wf-nav">โลโก้ + ความคืบหน้า 1/3 + ข้าม</div>
+              <div style="display:grid;gap:5px;padding:8px 22px">
+                <div class="wf dark" style="min-height:22px">คำถามเดียว</div>
+                <div class="wf" style="min-height:30px">ตัวเลือก 2-4 ข้อ</div>
+                <div class="wf accent" style="min-height:22px">ต่อไป</div>
+              </div>
+              <div class="wf" style="min-height:18px">ขั้นที่ 1 จาก 3</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">ถ้าโครงยังอ่านไม่รู้เรื่องเมื่อถอดสีและฟอนต์ออก แปลว่าปัญหาอยู่ที่ลำดับชั้น ไม่ใช่ที่สี</div>
+      </div>
+    </section>
+    <section id="copy">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">บทที่ 06</p>
+          <h2>ถ้อยคำภาษาไทย</h2>
+          <p class="lede">ปุ่มที่เขียนว่า “ตกลง” ทำให้คนกดผิดมากกว่าปุ่มที่เขียนว่า “ลบนัด” ถ้อยคำคือส่วนหนึ่งของ UX ไม่ใช่ของแถม</p>
+        </div>
+
+        <h3>เขียนใหม่จากคำที่เห็นบ่อย</h3>
+        <div class="table-scroll">
+          <table class="doc-table">
+            <thead><tr><th>จุด</th><th>ที่เห็นบ่อย</th><th>ใช้แบบนี้</th><th>ทำไม</th></tr></thead>
+            <tbody>
+              <tr><td>ปุ่มหลัก</td><td>ตกลง / ส่ง</td><td>บันทึกนัด</td><td>บอกผลลัพธ์ที่จะเกิด</td></tr>
+              <tr><td>ปุ่มอันตราย</td><td>ใช่</td><td>ลบนัด</td><td>บอกสิ่งที่ถูกลบและยืนยันเจตนา</td></tr>
+              <tr><td>ข้อผิดพลาด</td><td>เกิดข้อผิดพลาด</td><td>เบอร์มือถือต้องมี 10 หลัก เช่น 081-234-5678</td><td>บอกจุดที่ผิดและตัวอย่างที่ถูก</td></tr>
+              <tr><td>ช่องว่าง</td><td>ไม่มีข้อมูล</td><td>ยังไม่มีคิววันนี้ เมื่อมีคนไข้จอง รายชื่อจะขึ้นที่นี่</td><td>อธิบายและชี้ทางไป</td></tr>
+              <tr><td>ยืนยัน</td><td>คุณแน่ใจหรือไม่</td><td>ลบนัดวันที่ 12 มี.ค. เวลา 09:10?</td><td>ระบุขอบเขตและผลกระทบ</td></tr>
+              <tr><td>สำเร็จ</td><td>สำเร็จ</td><td>บันทึกนัดแล้ว ส่ง SMS ถึงกันยาแล้ว</td><td>บอกผลข้างเคียงที่ผู้ใช้ต้องรู้</td></tr>
+              <tr><td>กำลังทำงาน</td><td>กำลังโหลด...</td><td>กำลังบันทึกนัด...</td><td>บอกงานที่กำลังทำ ไม่ใช่สถานะลอย ๆ</td></tr>
+              <tr><td>สิทธิ์</td><td>ไม่มีสิทธิ์</td><td>ต้องเป็นหัวหน้าเวรจึงจะลบนัดได้</td><td>บอกเงื่อนไข ไม่ใช่แค่ปฏิเสธ</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>สามระดับเสียง</h3>
+        <p class="small" style="max-width:66ch">ข้อความเดียวกันพูดได้สามแบบ เลือกให้ตรงกับผลิตภัณฑ์ ไม่ใช่ตามอารมณ์คนเขียน</p>
+        <div class="tone-grid">
+          <div class="tone"><h4>ทางการ</h4><p>“กรุณายืนยันการนัดหมายภายในวันที่ 12 มีนาคม 2569”</p><p class="who">ใช้กับ: เอกสารราชการ สัญญา ประกาศ</p></div>
+          <div class="tone"><h4>กลาง (แนะนำ)</h4><p>“ยืนยันนัดภายใน 12 มี.ค. 2569”</p><p class="who">ใช้กับ: ผลิตภัณฑ์ทั่วไปที่ต้องการความสุภาพแต่ไม่แข็ง</p></div>
+          <div class="tone"><h4>กันเอง</h4><p>“ขอคำตอบเรื่องนัดภายใน 12 มี.ค. นะ”</p><p class="who">ใช้กับ: แอป consumer ทีมเล็ก หรือแบรนด์ที่พูดเหมือนเพื่อน</p></div>
+        </div>
+
+        <h3>คำที่ควรเลิกใช้</h3>
+        <div class="table-scroll">
+          <table class="doc-table">
+            <thead><tr><th>คำ</th><th>ปัญหา</th><th>ใช้แทน</th></tr></thead>
+            <tbody>
+              <tr><td>โซลูชัน</td><td>ไม่บอกว่าคืออะไร</td><td>ระบบ / วิธี / บริการ แล้วระบุให้ชัด</td></tr>
+              <tr><td>ครบวงจร</td><td>อ้างกว้างจนตรวจไม่ได้</td><td>บอกสามอย่างที่ทำได้จริง</td></tr>
+              <tr><td>ล้ำสมัย</td><td>ไม่มีหลักฐาน</td><td>ผลลัพธ์ที่วัดได้</td></tr>
+              <tr><td>พลิกโฉม</td><td>เกินจริง</td><td>สิ่งที่เปลี่ยนในชีวิตผู้ใช้</td></tr>
+              <tr><td>ไร้รอยต่อ</td><td>คลุมเครือ</td><td>ขั้นตอนที่ลดลงหรือเวลาที่ประหยัด</td></tr>
+              <tr><td>ขออภัยในความไม่สะดวก</td><td>ไม่ช่วยให้อะไรดีขึ้น</td><td>ปัญหาคืออะไร จะแก้เมื่อไร</td></tr>
+              <tr><td>เกิดข้อผิดพลาด</td><td>ไม่บอกจุดที่ผิด</td><td>ช่องหรือการกระทำที่ผิด และทางแก้</td></tr>
+              <tr><td>กรุณากรอกข้อมูลให้ครบถ้วน</td><td>ไม่บอกช่องที่ขาด</td><td>ระบุชื่อช่องที่ต้องกรอก</td></tr>
+              <tr><td>เพียงแค่ / ง่ายนิดเดียว</td><td>ลดทอนงานที่ผู้ใช้ต้องทำจริง</td><td>บอกเวลาจริงที่ใช้</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">ทดสอบง่าย ๆ: อ่านข้อความบนปุ่มออกเสียงคนเดียว ถ้าฟังแล้วไม่รู้ว่าจะเกิดอะไรขึ้น ให้เขียนใหม่</div>
+      </div>
+    </section>
+
+    <section id="prompts">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">บทที่ 07</p>
+          <h2>ชุดคำสั่งสำหรับ AI</h2>
+          <p class="lede">AI ไม่รู้ว่าอะไรเชย ถ้าเราไม่บอก สัญญาดีไซน์คือการล็อกการตัดสินใจก่อนปล่อยให้มันสร้าง</p>
+        </div>
+
+        <h3>สร้างคำสั่งตามงาน</h3>
+        <p class="small" style="max-width:68ch">เลือกสี่อย่างแล้วคำสั่งจะถูกสร้างให้ทันที เอาไปวางเป็นข้อความแรกก่อนสั่ง AI เขียนหน้า</p>
+        <div class="composer">
+          <div class="composer-grid">
+            <label>ทิศทาง
+              <select id="cTheme">
+                <option value="editorial">01 Editorial Ink</option>
+                <option value="swiss">02 Swiss Signal</option>
+                <option value="brutalist">03 Hard Edge</option>
+                <option value="terminal">04 Night Terminal</option>
+                <option value="nordic">05 Soft Nordic</option>
+                <option value="luxury">06 Quiet Luxury</option>
+                <option value="ma">07 Ma</option>
+                <option value="ops">08 Ops Console</option>
+              </select>
+            </label>
+            <label>ประเภทหน้า
+              <select id="cPage">
+                <option value="landing">Landing</option>
+                <option value="dashboard">Dashboard</option>
+                <option value="list">List / Table</option>
+                <option value="detail">Detail</option>
+                <option value="settings">Settings</option>
+                <option value="auth">Auth</option>
+                <option value="onboarding">Onboarding</option>
+                <option value="pricing">Pricing</option>
+              </select>
+            </label>
+            <label>โทนภาษา
+              <select id="cTone">
+                <option value="neutral">กลาง (แนะนำ)</option>
+                <option value="formal">ทางการ</option>
+                <option value="casual">กันเอง</option>
+              </select>
+            </label>
+            <label>ความหนาแน่น
+              <select id="cDensity">
+                <option value="air">โปร่ง</option>
+                <option value="mid" selected>กลาง</option>
+                <option value="dense">แน่น</option>
+              </select>
+            </label>
+          </div>
+          <div class="composer-actions">
+            <button class="copy-btn" data-copy-el="composerOut">คัดลอกคำสั่ง</button>
+            <p class="composer-note">เปลี่ยนตัวเลือกแล้วคำสั่งด้านล่างอัปเดตทันที</p>
+          </div>
+        </div>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt ที่สร้างให้</span><span>แก้ช่อง [ ] ก่อนใช้</span></div>
+          <pre id="composerOut">กำลังสร้าง...</pre>
+        </div>
+
+        <h3 style="margin-top:34px">สัญญาดีไซน์ฉบับเต็ม</h3>
+        <p class="small" style="max-width:70ch">ใช้เมื่อเริ่มโปรเจกต์ใหม่หรือรีดีไซน์ทั้งหน้า วางก่อนคำสั่งงานทุกครั้ง และเก็บไว้ในไฟล์ของโปรเจกต์</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>Design contract · ใช้ซ้ำได้</span><button class="copy-btn" data-copy-el="pr-contract">คัดลอก</button></div>
+          <pre id="pr-contract">บทบาท: คุณคือ senior product designer และ frontend engineer ที่ทำงานกับทีมไทย
+งาน: ออกแบบและสร้าง [ชื่อหน้า] สำหรับ [ผลิตภัณฑ์] ให้ [กลุ่มผู้ใช้]
+เป้าหมาย: ผู้ใช้ต้องทำ [สิ่งเดียว] ได้สำเร็จภายใน [เวลา/จำนวนคลิก]
+
+ทิศทาง: [ชื่อทิศทาง] — [บุคลิก 3 คำ]
+ล็อกโทเคนต่อไปนี้ ห้ามเปลี่ยนโดยไม่อธิบายเหตุผล:
+  --bg: [hex]        --surface: [hex]
+  --ink: [hex]       --ink-2: [hex]
+  --muted: [hex]     --line: [hex]
+  --accent: [hex]    --on-accent: [hex]
+  display: [ฟอนต์ + น้ำหนัก]
+  body: [ฟอนต์ + น้ำหนัก]
+  radius: [ค่า] · border: [ค่า] · shadow: [ค่า]
+
+กฎโครงสร้าง:
+- กริด 12 คอลัมน์ จัดซ้ายเป็นหลัก ไม่จัดกลางทั้งหน้า
+- หนึ่งหน้าจอมีปุ่ม primary เดียว
+- ลำดับชั้นสามระดับชัด: หัวข้อ เนื้อหา ข้อความรอง
+- ระยะห่างตามสเกล 4/8 และแยกจังหวะในกลุ่ม ระหว่างกลุ่ม และระหว่าง section
+- ภาษาไทย line-height 1.65-1.8 และไม่ใช้ uppercase หรือ letter-spacing กับคำไทย
+
+ห้าม:
+- gradient ม่วง-ฟ้า, blob เบลอ, glassmorphism
+- อิโมจิแทนไอคอน และไอคอนคนละชุด
+- ข้อความ lorem ipsum หรือข้อความปลอม
+- hero จัดกลาง การ์ดสามใบเท่ากันทุก section
+- hover เด้ง scale และ animation ที่ไม่จำเป็น
+- ตัวอักษรเนื้อหาต่ำกว่า 14px บนมือถือ
+- สี hex นอกโทเคนที่ให้ไป
+
+ข้อความ: ภาษาไทย ใช้ข้อความจริงที่สมจริง ตัวเลขต้องมีที่มาหรือติดป้ายว่าตัวอย่าง
+
+ผลลัพธ์ตามลำดับ:
+1. สรุปการตัดสินใจ 5 ข้อที่เลือก และเหตุผลสั้น ๆ
+2. โครงหน้าเป็นข้อ ๆ ก่อนเขียนโค้ด
+3. โค้ดที่รันได้ในสแตก [HTML/CSS หรือ React/Next.js]
+4. รายการสิ่งที่ยังไม่ทำและเหตุผล
+5. checklist ว่าผ่านข้อใดใน 20 ข้อ
+
+เกณฑ์ผ่าน: อ่านรู้เรื่องเมื่อถอดสีออก, คอนทราสต์ 4.5:1, ใช้งานด้วยคีย์บอร์ดได้, ไม่มีข้อความปลอม</pre>
+        </div>
+
+        <h3 style="margin-top:34px">คำสั่งสั้นประจำแปดทิศทาง</h3>
+        <div class="quick-prompts">
+          <details class="tok">
+            <summary>01 Editorial Ink — สุขุม น่าเชื่อถือ</summary>
+            <div class="prompt" style="margin:0;border-left:0;border-right:0;border-bottom:0">
+              <div class="prompt-head"><span>Prompt · Editorial Ink</span><button class="copy-btn" data-copy-el="pr-01">คัดลอก</button></div>
+              <pre id="pr-01">ออกแบบหน้า [ระบุ] ภาษาไทย ด้วยทิศทาง Editorial Ink
+โทเคน: bg #F7F4EC / ink #14110F / accent #A8342A / line #DDD5C5
+ตัวอักษร: Fraunces + Noto Serif Thai (display 600), IBM Plex Sans Thai (body), line-height 1.7
+รูปทรง: radius 2px, เส้น 1px, ไม่ใช้เงา
+โครง: จัดซ้าย hero 7/5, ใช้เส้นคั่นแทนกล่อง, ตัวเลขอยู่ในเนื้อหา
+ห้าม: gradient, เงานุ่ม, ปุ่มโค้ง, uppercase ไทย, lorem
+ให้ผลลัพธ์: เหตุผล 5 ข้อ, โครงหน้า, โค้ด, checklist</pre>
+            </div>
+          </details>
+          <details class="tok">
+            <summary>02 Swiss Signal — ตรงไปตรงมา</summary>
+            <div class="prompt" style="margin:0;border-left:0;border-right:0;border-bottom:0">
+              <div class="prompt-head"><span>Prompt · Swiss Signal</span><button class="copy-btn" data-copy-el="pr-02">คัดลอก</button></div>
+              <pre id="pr-02">ออกแบบหน้า [ระบุ] ภาษาไทย ด้วยทิศทาง Swiss Signal
+โทเคน: bg #FFFFFF / ink #0A0A0A / accent #D91E14 / line #E2E2E2
+ตัวอักษร: Archivo 700 + IBM Plex Sans Thai, tracking -0.03em เฉพาะ Latin
+รูปทรง: radius 0, ไม่ใช้เงา, เส้น 2px คั่น section
+โครง: จัดซ้ายบนกริด 12, ตัวเลขใหญ่เป็นพระเอก, พื้นที่ว่างเป็นส่วนของกริด
+ห้าม: ไอคอนตกแต่ง, มุมโค้ง, สีเกินสองบวกแดง, hero จัดกลาง
+ให้ผลลัพธ์: เหตุผล 5 ข้อ, โครงหน้า, โค้ด, checklist</pre>
+            </div>
+          </details>
+          <details class="tok">
+            <summary>03 Hard Edge — กล้า ไม่ทางการ</summary>
+            <div class="prompt" style="margin:0;border-left:0;border-right:0;border-bottom:0">
+              <div class="prompt-head"><span>Prompt · Hard Edge</span><button class="copy-btn" data-copy-el="pr-03">คัดลอก</button></div>
+              <pre id="pr-03">ออกแบบหน้า [ระบุ] ภาษาไทย ด้วยทิศทาง Hard Edge
+โทเคน: bg #F2EFE4 / ink #111111 / accent #E3FF3F / line #111111
+ตัวอักษร: Archivo Black + Kanit 800 (display), IBM Plex Sans Thai (body), ป้าย Space Mono
+รูปทรง: radius 0, border 2px, shadow 5px 5px 0 #111
+โครง: ขอบหนาทุกกล่อง, ปุ่มมีเงาแข็ง, ป้าย mono ตัวเล็ก, เว้นที่ว่างมาก
+ห้าม: gradient, เงานุ่ม, มุมโค้ง, ตัวอักษรบาง, สีพาสเทล
+ให้ผลลัพธ์: เหตุผล 5 ข้อ, โครงหน้า, โค้ด, checklist</pre>
+            </div>
+          </details>
+          <details class="tok">
+            <summary>04 Night Terminal — เงียบ แม่น</summary>
+            <div class="prompt" style="margin:0;border-left:0;border-right:0;border-bottom:0">
+              <div class="prompt-head"><span>Prompt · Night Terminal</span><button class="copy-btn" data-copy-el="pr-04">คัดลอก</button></div>
+              <pre id="pr-04">ออกแบบหน้า [ระบุ] ภาษาไทย ด้วยทิศทาง Night Terminal
+โทเคน: bg #0B0D0E / surface #121618 / ink #E6EDF3 / accent #3DDC84 / line #242C31
+ตัวอักษร: IBM Plex Sans Thai 400-600 + JetBrains Mono สำหรับ label และตัวเลข
+รูปทรง: radius 4px, เส้น 1px, ไม่ใช้เงา, หนาแน่นได้
+โครง: nav แน่น, mono label, ตารางเทียบข้อมูล, สถานะเป็นจุดสีบวกข้อความ
+ห้าม: ฟอนต์มีเชิง, เงา, สีสดเกินสองสี, ตัวอักษรเล็กกว่า 13px
+ให้ผลลัพธ์: เหตุผล 5 ข้อ, โครงหน้า, โค้ด, checklist</pre>
+            </div>
+          </details>
+          <details class="tok">
+            <summary>05 Soft Nordic — เป็นมิตร อบอุ่น</summary>
+            <div class="prompt" style="margin:0;border-left:0;border-right:0;border-bottom:0">
+              <div class="prompt-head"><span>Prompt · Soft Nordic</span><button class="copy-btn" data-copy-el="pr-05">คัดลอก</button></div>
+              <pre id="pr-05">ออกแบบหน้า [ระบุ] ภาษาไทย ด้วยทิศทาง Soft Nordic
+โทเคน: bg #FAF7F1 / ink #2A2823 / accent #5C6B4E / accent2 #9E5639 / line #E6DFD2
+ตัวอักษร: Fraunces + Noto Serif Thai 500, Inter + IBM Plex Sans Thai
+รูปทรง: radius 14px, เส้น 1px, เงา 1 ชั้นนุ่ม
+โครง: hero 7/5, การ์ดเท่าที่จำเป็น, ภาพถ่ายธรรมชาติที่มีแสงจริง
+ห้าม: ม่วงพาสเทลคู่ชมพู, radius 24 ทุกองค์ประกอบ, อิโมจิแทนไอคอน, glassmorphism
+ให้ผลลัพธ์: เหตุผล 5 ข้อ, โครงหน้า, โค้ด, checklist</pre>
+            </div>
+          </details>
+          <details class="tok">
+            <summary>06 Quiet Luxury — หรูเงียบ</summary>
+            <div class="prompt" style="margin:0;border-left:0;border-right:0;border-bottom:0">
+              <div class="prompt-head"><span>Prompt · Quiet Luxury</span><button class="copy-btn" data-copy-el="pr-06">คัดลอก</button></div>
+              <pre id="pr-06">ออกแบบหน้า [ระบุ] ภาษาไทย ด้วยทิศทาง Quiet Luxury
+โทเคน: bg #16110E / ink #F0E8DC / accent #C9A54F / line #3A302A
+ตัวอักษร: Cormorant Garamond + Noto Serif Thai 300 (display), IBM Plex Sans Thai 300 (body)
+รูปทรง: radius 0, hairline 1px, ไม่ใช้เงา, เว้นกว้าง
+โครง: เว้นขอบบนมาก, ตัวพิมพ์ใหญ่เว้นระยะเฉพาะ Latin, ภาพเต็มขอบไม่มีกรอบ
+ห้าม: ทองเป็นพื้นปุ่มใหญ่, เงานุ่ม, gradient ทอง, หลายสีในหน้าเดียว, ตัวเล็กกว่า 14px
+ให้ผลลัพธ์: เหตุผล 5 ข้อ, โครงหน้า, โค้ด, checklist</pre>
+            </div>
+          </details>
+          <details class="tok">
+            <summary>07 Ma — สงบ เว้นที่ว่าง</summary>
+            <div class="prompt" style="margin:0;border-left:0;border-right:0;border-bottom:0">
+              <div class="prompt-head"><span>Prompt · Ma</span><button class="copy-btn" data-copy-el="pr-07">คัดลอก</button></div>
+              <pre id="pr-07">ออกแบบหน้า [ระบุ] ภาษาไทย ด้วยทิศทาง Ma
+โทเคน: bg #FBFAF6 / ink #1B1A17 / accent #B03A2E / line #DDD8CC
+ตัวอักษร: Instrument Serif + Noto Serif Thai, Noto Sans Thai 300, line-height 1.8
+รูปทรง: radius 0-1px, hairline, ไม่ใช้เงา
+โครง: หนึ่งหน้าหนึ่งความคิด, ขอบบนอย่างน้อย 120px, ใช้เส้นตั้งเดียวแบ่งคอลัมน์
+ห้าม: การ์ดทุกบล็อก, ปุ่มหลายรูปแบบ, สีเกินสองสี, ใส่ของจนแน่น
+ให้ผลลัพธ์: เหตุผล 5 ข้อ, โครงหน้า, โค้ด, checklist</pre>
+            </div>
+          </details>
+          <details class="tok">
+            <summary>08 Ops Console — ทำงานจริง</summary>
+            <div class="prompt" style="margin:0;border-left:0;border-right:0;border-bottom:0">
+              <div class="prompt-head"><span>Prompt · Ops Console</span><button class="copy-btn" data-copy-el="pr-08">คัดลอก</button></div>
+              <pre id="pr-08">ออกแบบหน้า [ระบุ] ภาษาไทย ด้วยทิศทาง Ops Console
+โทเคน: bg #F4F6F8 / surface #FFFFFF / ink #101828 / accent #0E5A6B / line #D0D5DD
+ตัวอักษร: IBM Plex Sans Thai 400-600 + IBM Plex Mono สำหรับตัวเลข
+รูปทรง: radius 6px, เส้น 1px, เงาบางมาก, หนาแน่น
+โครง: nav 240px, topbar 56px, KPI 4, กราฟหลัก 1, ตาราง 1
+ห้าม: KPI 8 ใบเท่ากัน, กราฟสีรุ้ง, ซ่อน filter ในเมนูตั้งค่า, ตารางไม่มี sticky header
+ให้ผลลัพธ์: เหตุผล 5 ข้อ, โครงหน้า, โค้ด, checklist</pre>
+            </div>
+          </details>
+        </div>
+
+        <h3 style="margin-top:34px">คำสั่งตรวจงาน</h3>
+        <p class="small" style="max-width:70ch">ใช้เมื่อได้งานจาก AI มาแล้ว และอยากรู้ว่าควรแก้อะไรก่อน โดยไม่ให้มันแก้เองทันที</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>Audit prompt</span><button class="copy-btn" data-copy-el="pr-audit">คัดลอก</button></div>
+          <pre id="pr-audit">ตรวจงานออกแบบและโค้ดต่อไปนี้แบบไม่ปรานี
+บริบท: [ผลิตภัณฑ์] สำหรับ [ผู้ใช้] เป้าหมายคือ [สิ่งที่ต้องทำได้]
+ไฟล์/ภาพ: [แนบหรือวางโค้ด]
+
+ตรวจ 20 ข้อตามหมวดนี้:
+1. ลำดับชั้น: squint test, หัวข้อเด่น, primary เดียว, ความยาวบรรทัด, การตัดคำไทยที่ 320px
+2. ระบบ: สีจากโทเคน, ขนาดตัวอักษรไม่เกิน 5, ระยะตามสเกล, มุมและเงาแบบเดียว, ไอคอนชุดเดียว
+3. สถานะ: hover/focus/disabled, loading, empty, error, success
+4. ความจริงและการเข้าถึง: คอนทราสต์ 4.5:1, คีย์บอร์ด, ข้อความจริง, ตัวเลขมีที่มา, reduced motion
+
+รูปแบบผลลัพธ์:
+- ตาราง 20 ข้อ: ผ่าน / ผ่านบางส่วน / ไม่ผ่าน พร้อมหลักฐานจากโค้ดหรือภาพ
+- 3 ปัญหาที่กระทบผู้ใช้มากที่สุด เรียงตามผลกระทบ
+- สิ่งที่ห้ามแก้ก่อนสรุป (รออนุมัติ)
+- คะแนน 0-40 และคำตัดสิน: พร้อมส่ง / แก้ก่อน / กลับไปที่โครง
+
+ห้าม: ชมแบบกว้าง ๆ, เดาสิ่งที่มองไม่เห็น, แก้โค้ดเองก่อนสรุป</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="qa">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">บทที่ 08</p>
+          <h2>ตรวจงานก่อนส่ง</h2>
+          <p class="lede">20 ข้อ ให้คะแนนข้อละ 2 คะแนน ใช้เวลา 10 นาที และจับปัญหาที่คนเห็นก่อนคนอื่นได้เกือบทั้งหมด</p>
+        </div>
+
+        <div class="qa-group">
+          <h3>A · ลำดับชั้นและการอ่าน</h3>
+          <ol class="qa-list">
+            <li class="qa-item"><span class="qa-n">01</span><div><b>Squint test</b><span>หรี่ตามองแล้วยังเห็นสามระดับ: หัวข้อ เนื้อหา และปุ่ม</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">02</span><div><b>หัวข้อเด่นจริง</b><span>ขนาดต่างจากเนื้อหาอย่างน้อย 12px หรือสองเท่า และมีน้ำหนักมากกว่า</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">03</span><div><b>Primary เดียว</b><span>หนึ่งหน้าจอมีปุ่มสีเน้นจุดเดียว ที่เหลือเป็น secondary หรือ ghost</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">04</span><div><b>ความยาวบรรทัด</b><span>45-70 ตัวอักษร ไม่ยาวจนตาเหนื่อยและไม่สั้นจนขาดจังหวะ</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">05</span><div><b>การตัดคำไทย</b><span>ที่ความกว้าง 320px ไม่มีคำขาดกลางหรือล้นกรอบ</span></div><span class="qa-pts">2</span></li>
+          </ol>
+        </div>
+
+        <div class="qa-group">
+          <h3>B · ระบบดีไซน์</h3>
+          <ol class="qa-list">
+            <li class="qa-item"><span class="qa-n">06</span><div><b>สีจากโทเคน</b><span>ไม่มี hex มั่วในโค้ด นอกจากไฟล์โทเคนหรือตัวแปร</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">07</span><div><b>ขนาดตัวอักษร</b><span>ไม่เกิน 5 ขนาดในหน้าเดียว และทุกขนาดมาจากสเกล</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">08</span><div><b>ระยะห่าง</b><span>ใช้สเกล 4/8 และมีจังหวะในกลุ่ม ระหว่างกลุ่ม และระหว่าง section</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">09</span><div><b>มุมและเงา</b><span>ใช้นโยบายเดียวทั้งหน้า: คม นุ่ม หรือแข็ง ไม่ผสม</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">10</span><div><b>ไอคอนชุดเดียว</b><span>เส้นหนาเท่ากัน ขนาด 20 หรือ 24 และมีข้อความกำกับเมื่อจำเป็น</span></div><span class="qa-pts">2</span></li>
+          </ol>
+        </div>
+
+        <div class="qa-group">
+          <h3>C · สถานะการใช้งาน</h3>
+          <ol class="qa-list">
+            <li class="qa-item"><span class="qa-n">11</span><div><b>สถานะครบ</b><span>hover, focus, active, disabled ทำงานจริงและแยกออกจากกัน</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">12</span><div><b>โหลด</b><span>ปุ่มมี loading และเนื้อหามี skeleton เมื่อรอเกิน 300ms</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">13</span><div><b>ว่าง</b><span>empty state บอกสาเหตุและมีปุ่มทางออกหนึ่งปุ่ม</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">14</span><div><b>ผิดพลาด</b><span>error บอกช่องที่ผิดและวิธีแก้ ไม่ใช่แค่บอกว่าผิด</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">15</span><div><b>สำเร็จ</b><span>บอกผลข้างเคียงที่ผู้ใช้ต้องรู้ ไม่ใช่แค่คำว่า “สำเร็จ”</span></div><span class="qa-pts">2</span></li>
+          </ol>
+        </div>
+
+        <div class="qa-group">
+          <h3>D · ความจริงและการเข้าถึง</h3>
+          <ol class="qa-list">
+            <li class="qa-item"><span class="qa-n">16</span><div><b>คอนทราสต์</b><span>ข้อความปกติ 4.5:1 ขึ้นไป และข้อความใหญ่ 3:1 ขึ้นไป</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">17</span><div><b>คีย์บอร์ด</b><span>โฟกัสเห็นชัด ลำดับ Tab สมเหตุสมผล และกด Escape ได้เมื่อมี modal</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">18</span><div><b>ข้อความจริง</b><span>ไม่มี lorem ipsum หรือข้อความ placeholder ค้างอยู่</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">19</span><div><b>ตัวเลขมีที่มา</b><span>ระบุแหล่งหรือติดป้ายว่าเป็นข้อมูลตัวอย่าง</span></div><span class="qa-pts">2</span></li>
+            <li class="qa-item"><span class="qa-n">20</span><div><b>การเคลื่อนไหว</b><span>ไม่มีการเด้ง scale และเคารพ prefers-reduced-motion</span></div><span class="qa-pts">2</span></li>
+          </ol>
+        </div>
+
+        <div class="bands">
+          <div class="band"><b>36-40</b><span>พร้อมส่ง แก้เฉพาะข้อที่ได้ 1 คะแนน</span></div>
+          <div class="band"><b>28-35</b><span>แก้จุดอ่อนก่อน โดยเริ่มจากข้อที่กระทบผู้ใช้มากที่สุด</span></div>
+          <div class="band"><b>ต่ำกว่า 28</b><span>กลับไปที่โครงและลำดับชั้น อย่าตกแต่งเพิ่ม</span></div>
+        </div>
+
+        <div class="note">ถ้าคะแนนสูงแต่คนยังใช้งานไม่เป็น ให้สงสัยว่าปัญหาอยู่ที่ถ้อยคำหรือลำดับงาน ไม่ใช่ที่ภาพ</div>
+      </div>
+    </section>
+    <!-- ::BODY:: -->
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <b>Design Direction Playbook</b>
+    <span>ทำสำหรับทีม Full-Stack · ใช้คู่กับ design-contract.md และ tokens.json</span>
+    <span>ตัวอย่างทั้งหมดเป็นข้อมูลสมมติ ไม่ใช่ข้อมูลลูกค้าจริง</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- mobile nav ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var side = document.getElementById('side');
+  function closeMenu(){
+    if(!side || !menuBtn) return;
+    side.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+  }
+  if(menuBtn && side){
+    menuBtn.addEventListener('click', function(){
+      var open = side.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    side.addEventListener('click', function(e){
+      if(e.target && e.target.tagName === 'A') closeMenu();
+    });
+  }
+
+  /* ---------- clone the same screen into 8 directions ---------- */
+  var tpl = document.getElementById('screen-tpl');
+  if(tpl){
+    var slots = document.querySelectorAll('.sample-slot');
+    for(var i=0; i<slots.length; i++){
+      slots[i].appendChild(tpl.content.cloneNode(true));
+    }
+  }
+
+  /* ---------- toc highlight ---------- */
+  var links = document.querySelectorAll('#toc a');
+  var byId = {};
+  for(var j=0; j<links.length; j++){
+    var href = links[j].getAttribute('href');
+    if(href && href.charAt(0) === '#') byId[href.slice(1)] = links[j];
+  }
+  if('IntersectionObserver' in window && links.length){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        for(var k=0; k<links.length; k++) links[k].classList.remove('active');
+        if(byId[en.target.id]) byId[en.target.id].classList.add('active');
+      });
+    }, {rootMargin:'-15% 0px -75% 0px', threshold:0});
+    var secs = document.querySelectorAll('main section[id]');
+    for(var m=0; m<secs.length; m++) obs.observe(secs[m]);
+  }
+
+  /* ---------- direction data (also used by the composer) ---------- */
+  var THEMES = {
+    editorial:{
+      name:'Editorial Ink', tag:'สุขุม เป็นผู้ใหญ่ น่าเชื่อถือ',
+      bg:'#F7F4EC', surface:'#FFFCF5', ink:'#14110F', ink2:'#3B3730',
+      accent:'#A8342A', line:'#DDD5C5',
+      display:'Fraunces + Noto Serif Thai 600', body:'IBM Plex Sans Thai 300-600',
+      radius:'2px', border:'1px', shadow:'ไม่ใช้', lh:'1.7',
+      layout:'จัดซ้าย hero 7/5 ใช้เส้นคั่นแทนกล่อง และวางตัวเลขในเนื้อหา'
+    },
+    swiss:{
+      name:'Swiss Signal', tag:'ตรงไปตรงมา มีระบบ ไม่ประจบ',
+      bg:'#FFFFFF', surface:'#F6F6F6', ink:'#0A0A0A', ink2:'#2E2E2E',
+      accent:'#D91E14', line:'#E2E2E2',
+      display:'Archivo 700 + IBM Plex Sans Thai', body:'IBM Plex Sans Thai 400-600',
+      radius:'0px', border:'1px', shadow:'ไม่ใช้', lh:'1.65',
+      layout:'จัดซ้ายบนกริด 12 ตัวเลขใหญ่เป็นพระเอก และใช้เส้น 2px คั่น section'
+    },
+    brutalist:{
+      name:'Hard Edge', tag:'กล้า ตลกแห้ง ไม่ทางการ',
+      bg:'#F2EFE4', surface:'#FFFFFF', ink:'#111111', ink2:'#222222',
+      accent:'#E3FF3F', line:'#111111',
+      display:'Archivo Black + Kanit 800', body:'IBM Plex Sans Thai 400-600',
+      radius:'0px', border:'2px', shadow:'5px 5px 0 #111111', lh:'1.65',
+      layout:'ขอบหนาทุกกล่อง ปุ่มมีเงาแข็ง และเว้นที่ว่างมาก'
+    },
+    terminal:{
+      name:'Night Terminal', tag:'เงียบ แม่น ไว้ใจได้',
+      bg:'#0B0D0E', surface:'#121618', ink:'#E6EDF3', ink2:'#C3CCD4',
+      accent:'#3DDC84', line:'#242C31',
+      display:'IBM Plex Sans Thai 600 + JetBrains Mono', body:'IBM Plex Sans Thai 400',
+      radius:'4px', border:'1px', shadow:'ไม่ใช้', lh:'1.6',
+      layout:'nav แน่น mono label ตารางเทียบข้อมูล และสถานะเป็นจุดสีบวกข้อความ'
+    },
+    nordic:{
+      name:'Soft Nordic', tag:'เป็นมิตร สงบ ใส่ใจ',
+      bg:'#FAF7F1', surface:'#FFFFFF', ink:'#2A2823', ink2:'#4C4841',
+      accent:'#5C6B4E', line:'#E6DFD2',
+      display:'Fraunces + Noto Serif Thai 500', body:'Inter + IBM Plex Sans Thai 400',
+      radius:'14px', border:'1px', shadow:'0 1px 2px rgba(42,40,35,.06)', lh:'1.7',
+      layout:'hero 7/5 การ์ดเท่าที่จำเป็น และภาพถ่ายธรรมชาติที่มีแสงจริง'
+    },
+    luxury:{
+      name:'Quiet Luxury', tag:'เก็บงำ ประณีต แพง',
+      bg:'#16110E', surface:'#1E1815', ink:'#F0E8DC', ink2:'#D6CABA',
+      accent:'#C9A54F', line:'#3A302A',
+      display:'Cormorant Garamond + Noto Serif Thai 300', body:'IBM Plex Sans Thai 300',
+      radius:'0px', border:'1px', shadow:'ไม่ใช้', lh:'1.75',
+      layout:'เว้นขอบบนมาก ตัวพิมพ์ใหญ่เว้นระยะเฉพาะ Latin และภาพเต็มขอบ'
+    },
+    ma:{
+      name:'Ma', tag:'สงบ ตั้งใจ ไม่เร่ง',
+      bg:'#FBFAF6', surface:'#FBFAF6', ink:'#1B1A17', ink2:'#47443D',
+      accent:'#B03A2E', line:'#DDD8CC',
+      display:'Instrument Serif + Noto Serif Thai', body:'Noto Sans Thai 300',
+      radius:'1px', border:'1px', shadow:'ไม่ใช้', lh:'1.8',
+      layout:'หนึ่งหน้าหนึ่งความคิด ขอบบน 120px และเส้นตั้งเดียวแบ่งคอลัมน์'
+    },
+    ops:{
+      name:'Ops Console', tag:'ทำงานจริง ชัด ไม่มีน้ำ',
+      bg:'#F4F6F8', surface:'#FFFFFF', ink:'#101828', ink2:'#344054',
+      accent:'#0E5A6B', line:'#D0D5DD',
+      display:'IBM Plex Sans Thai 600', body:'IBM Plex Sans Thai 400 + IBM Plex Mono',
+      radius:'6px', border:'1px', shadow:'0 1px 2px rgba(16,24,40,.06)', lh:'1.55',
+      layout:'nav 240px topbar 56px KPI 4 กราฟหลัก 1 และตาราง 1'
+    }
+  };
+
+  /* ---------- theme switcher ---------- */
+  var gallery = document.getElementById('gallery');
+  var gName = document.getElementById('gThemeName');
+  var chips = document.querySelectorAll('[data-set-theme]');
+  function setTheme(key){
+    if(!gallery || !THEMES[key]) return;
+    gallery.setAttribute('data-theme', key);
+    if(gName) gName.textContent = THEMES[key].name;
+    for(var n=0; n<chips.length; n++){
+      chips[n].setAttribute('aria-pressed', chips[n].getAttribute('data-set-theme') === key ? 'true' : 'false');
+    }
+  }
+  for(var p=0; p<chips.length; p++){
+    chips[p].addEventListener('click', function(){
+      setTheme(this.getAttribute('data-set-theme'));
+    });
+  }
+
+  /* ---------- copy buttons ---------- */
+  function legacyCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+  function copyText(text, btn){
+    function done(){
+      if(!btn) return;
+      if(!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+      btn.textContent = 'คัดลอกแล้ว';
+      btn.classList.add('done');
+      setTimeout(function(){
+        btn.textContent = btn.getAttribute('data-label');
+        btn.classList.remove('done');
+      }, 1600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done); });
+    } else {
+      legacyCopy(text, done);
+    }
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('[data-copy-el]') : null;
+    if(!btn) return;
+    var el = document.getElementById(btn.getAttribute('data-copy-el'));
+    if(!el) return;
+    copyText(el.textContent.trim(), btn);
+  });
+
+  /* ---------- prompt composer ---------- */
+  var cTheme = document.getElementById('cTheme');
+  var cPage = document.getElementById('cPage');
+  var cTone = document.getElementById('cTone');
+  var cDensity = document.getElementById('cDensity');
+  var out = document.getElementById('composerOut');
+
+  var PAGES = {
+    landing:{label:'หน้า Landing ของ', structure:'hero 7/5, หลักฐานใต้ปุ่ม, ฟีเจอร์ 3 แบบไม่เท่ากัน, CTA ปิดท้าย'},
+    dashboard:{label:'หน้า Dashboard สำหรับ', structure:'nav 240px, topbar 56px, KPI 4, กราฟหลัก 1, ตาราง 1'},
+    list:{label:'หน้ารายการ (List/Table) ของ', structure:'filter bar ติดบน, ตาราง, empty state, pagination'},
+    detail:{label:'หน้ารายละเอียด (Detail) ของ', structure:'breadcrumb, เนื้อหา 8 คอลัมน์, action rail 4 คอลัมน์'},
+    settings:{label:'หน้าตั้งค่า (Settings) ของ', structure:'แท็บซ้าย, ฟอร์มเป็นกลุ่ม, โซนอันตรายแยก, บันทึกติดล่าง'},
+    auth:{label:'หน้าเข้าสู่ระบบ (Auth) ของ', structure:'แบรนด์ 5, ฟอร์ม 7, ทางกลับชัด, ไม่มี hero'},
+    onboarding:{label:'หน้า Onboarding 3 ขั้นของ', structure:'stepper 3 ขั้น, หนึ่งการตัดสินใจต่อหน้า, ข้ามได้'},
+    pricing:{label:'หน้าราคา (Pricing) ของ', structure:'3 แพ็กเกจ เน้นกลาง, ตารางเทียบ, FAQ'}
+  };
+  var TONES = {
+    formal:'ทางการ สุภาพ ไม่ใช้คำสแลง',
+    neutral:'กลาง สุภาพแต่เป็นธรรมชาติ',
+    casual:'กันเอง กระชับ ไม่อ้อน'
+  };
+  var DENSITY = {
+    air:'section ห่าง 96-120px และปล่อยขอบกว้าง',
+    mid:'section ห่าง 72-96px',
+    dense:'section ห่าง 48-64px และตารางหนาแน่นได้'
+  };
+
+  function buildPrompt(){
+    if(!cTheme || !out) return;
+    var t = THEMES[cTheme.value];
+    var page = PAGES[cPage.value];
+    var lines = [
+      'บทบาท: คุณคือ senior product designer และ frontend engineer ที่ทำงานกับทีมไทย',
+      'งาน: ออกแบบ' + page.label + ' [ผลิตภัณฑ์] ให้ [กลุ่มผู้ใช้]',
+      'เป้าหมาย: ผู้ใช้ต้องทำ [สิ่งเดียว] ได้สำเร็จโดยไม่ต้องโทรถาม',
+      '',
+      'ทิศทาง: ' + t.name + ' — ' + t.tag,
+      'ล็อกโทเคนต่อไปนี้:',
+      '  --bg: ' + t.bg + ';  --surface: ' + t.surface + ';',
+      '  --ink: ' + t.ink + ';  --ink-2: ' + t.ink2 + ';',
+      '  --accent: ' + t.accent + ';  --line: ' + t.line + ';',
+      '  display: ' + t.display + ';',
+      '  body: ' + t.body + ';',
+      '  radius: ' + t.radius + ';  border: ' + t.border + ';  shadow: ' + t.shadow + ';',
+      '',
+      'กฎโครงสร้าง:',
+      '- ' + t.layout,
+      '- ' + page.structure,
+      '- ' + DENSITY[cDensity.value],
+      '- หนึ่งหน้าจอมีปุ่ม primary เดียว และจัดซ้ายเป็นหลัก',
+      '- ภาษาไทย line-height ' + t.lh + ' ไม่ใช้ uppercase หรือ letter-spacing กับคำไทย',
+      '',
+      'ห้าม: gradient ม่วง-ฟ้า, blob เบลอ, glassmorphism, อิโมจิแทนไอคอน,',
+      'lorem ipsum, hero จัดกลาง, การ์ดสามใบเท่ากันทุก section, hover เด้ง scale',
+      '',
+      'น้ำเสียง: ' + TONES[cTone.value],
+      'ข้อความ: ใช้ข้อความไทยจริง ตัวเลขสมจริง และติดป้ายตัวอย่างถ้าไม่ใช่ข้อมูลจริง',
+      '',
+      'ผลลัพธ์ตามลำดับ:',
+      '1. เหตุผลการตัดสินใจ 5 ข้อ',
+      '2. โครงหน้าเป็นข้อ ๆ',
+      '3. โค้ด [HTML/CSS หรือ React]',
+      '4. สิ่งที่ยังไม่ทำและเหตุผล',
+      '5. checklist ว่าผ่านข้อใดใน 20 ข้อ',
+      '',
+      'เกณฑ์ผ่าน: อ่านรู้เรื่องเมื่อถอดสี, คอนทราสต์ 4.5:1, ใช้คีย์บอร์ดได้, ไม่มีข้อความปลอม'
+    ];
+    out.textContent = lines.join('\n');
+  }
+
+  if(cTheme && cPage && cTone && cDensity){
+    [cTheme, cPage, cTone, cDensity].forEach(function(el){
+      el.addEventListener('change', buildPrompt);
+    });
+    buildPrompt();
+  }
+})();
+</script>
+</body>
+</html>
